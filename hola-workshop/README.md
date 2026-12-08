@@ -1,6 +1,6 @@
-# HOLA Linguistic Detective
+# Linguistic Detective
 
-A **beginner-friendly** Python project for basic Natural Language Processing (NLP) on Sinhala and English text. Detect patterns, count words, analyse frequencies — all with zero external dependencies.
+A **beginner-friendly** Python application for basic Natural Language Processing (NLP) on Sinhala and English text. Detect patterns, count words, analyse frequencies — all with zero external dependencies.
 
 ## What it does
 
