@@ -4,6 +4,8 @@ A **beginner-friendly** Python application for basic Natural Language Processing
 
 **Author:** Chathuri Alwis
 
+**Development agent:** Hola Coder by CloudGPU
+
 ## What it does
 
 | Feature          | Description                                                  |
