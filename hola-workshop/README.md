@@ -2,6 +2,8 @@
 
 A **beginner-friendly** Python application for basic Natural Language Processing (NLP) on Sinhala and English text. Detect patterns, count words, analyse frequencies — all with zero external dependencies.
 
+**Author:** Chathuri Alwis
+
 ## What it does
 
 | Feature          | Description                                                  |
