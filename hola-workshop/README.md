@@ -5,6 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 [![Sinhala](https://img.shields.io/badge/Sinhala-සිංහල-orange?style=for-the-badge)](nlp_analysis.py)
 [![English](https://img.shields.io/badge/English-EN-blue?style=for-the-badge)](nlp_analysis.py)
+[![Built with Hola Agent](https://img.shields.io/badge/Built_with-Hola_Agent-6C3CE1?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHJ4PSI0IiBmaWxsPSIjNkMzQ0UxIi8+PHBhdGggZD0iTTEyIDZMNiAxMmg0djRoNGE0IDQgMCAwMDAtOGwtMi0yeiIgZmlsbD0id2hpdGUiLz48L3N2Zz4=)](https://cloudgpu.io/agent/hola-ai-agent)
 
 A **beginner-friendly** Python application for Natural Language Processing (NLP) on Sinhala and English text. Detect patterns, count words, analyse frequencies, and explore lexical diversity — all with zero external dependencies.
 
