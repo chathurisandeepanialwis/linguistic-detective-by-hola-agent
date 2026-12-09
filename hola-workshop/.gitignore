@@ -63,10 +63,8 @@ id_dsa*
 
 # Cloud / cloud provider credentials
 .aws/credentials
-.aws/config
 .gcloud/
 .boto
-!/.aws/config  # allow config file, block credentials
 
 # Database files
 *.db
@@ -90,28 +88,23 @@ service-account*.json
 token*.txt
 *.keystore
 
-# Output files (generated)
-*.json
-*.csv
+# Logs
 *.log
-*.zip
-*.tar.gz
-*.tar.bz2
 
-# Large directories to ignore
-Applications/
-Desktop/
-Developer/
-Documents/
-Downloads/
-IdeaProjects/
-Library/
-Movies/
-Music/
-Pictures/
-Public/
-Research/
-Screen Shots/
-Studio/
-Users/
-EndNote*
+# Large directories (relative to home)
+~/Applications/
+~/Desktop/
+~/Developer/
+~/Documents/
+~/Downloads/
+~/IdeaProjects/
+~/Library/
+~/Movies/
+~/Music/
+~/Pictures/
+~/Public/
+~/Research/
+~/Screen\ Shots/
+~/Studio/
+~/Users/
+~/EndNote*

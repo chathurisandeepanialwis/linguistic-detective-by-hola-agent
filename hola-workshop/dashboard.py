@@ -1050,7 +1050,7 @@ document.getElementById('textInput').addEventListener('keydown', e => {
 </script>
 
 <div class="footer">
-  Built with <a href="https://cloudgpu.io/agent/hola-ai-agent" target="_blank" rel="noopener">Hola Coder v1.36.0</a> · CloudGPU.io
+  Linguistic Detective by Chathuri Alwis · Built with <a href="https://cloudgpu.io/agent/hola-ai-agent" target="_blank" rel="noopener">Hola AI Agent</a> · CloudGPU.io
 </div>
 
 </body>

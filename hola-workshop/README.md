@@ -1,71 +1,53 @@
 # Linguistic Detective
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-38bdf8?style=for-the-badge&logo=github)](https://chathurisandeepanialwis.github.io/linguistic-detective-by-hola-agent/)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python)](https://www.python.org/)
-[![NLP](https://img.shields.io/badge/NLP-Python-orange?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTEyIDJMMiA3bDEwIDUgMTAtNS0xMC01eiIgc3Ryb2tlPSIjZmYwMDAwIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMiAxN2wxMCA1IDEwLTVWMTBMMTIgMTUgMiAxMHoiIHN0cm9rZT0iIzMzMyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+PC9zdmc+?style=for-the-badge)](nlp_analysis.py)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
-[![Sinhala](https://img.shields.io/badge/Sinhala-සිංහල-orange?style=for-the-badge)](nlp_analysis.py)
-[![English](https://img.shields.io/badge/English-EN-blue?style=for-the-badge)](nlp_analysis.py)
-[![Built with Hola Agent](https://img.shields.io/badge/Built_with-Hola_Agent-6C3CE1?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHJ4PSI0IiBmaWxsPSIjNkMzQ0UxIi8+PHBhdGggZD0iTTEyIDZMNiAxMmg0djRoNGE0IDQgMCAwMDAtOGwtMi0yeiIgZmlsbD0id2hpdGUiLz48L3N2Zz4=)](https://cloudgpu.io/agent/hola-ai-agent)
-[![GitHub Profile](https://img.shields.io/badge/GitHub-chathurisandeepanialwis-181717?style=for-the-badge&logo=github)](https://github.com/chathurisandeepanialwis)
-
 A **beginner-friendly** Python application for Natural Language Processing (NLP) on Sinhala and English text. Detect patterns, count words, analyse frequencies, and explore lexical diversity — all with zero external dependencies.
 
-### Project at a Glance
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-38bdf8?style=for-the-badge&logo=github)](https://chathurisandeepanialwis.github.io/linguistic-detective-by-hola-agent/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python)](https://www.python.org/)
+[![NLP](https://img.shields.io/badge/NLP-Text_Analysis-orange?style=for-the-badge)](nlp_analysis.py)
+[![Sinhala](https://img.shields.io/badge/Sinhala-%E0%B7%83%E0%B7%8A%E0%B6%BB%E0%B7%80-orange?style=for-the-badge)](nlp_analysis.py)
+[![English](https://img.shields.io/badge/English-EN-blue?style=for-the-badge)](nlp_analysis.py)
+[![MIT License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
+[![Built with Hola AI Agent](https://img.shields.io/badge/Built_with-Hola_AI_Agent-6C3CE1?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHJ4PSI0IiBmaWxsPSIjNkMzQ0UxIi8+PHBhdGggZD0iTTEyIDZMNiAxMmg0djRoNGE0IDQgMCAwMDAtOGwtMi0yeiIgZmlsbD0id2hpdGUiLz48L3N2Zz4=)](https://cloudgpu.io/agent/hola-ai-agent)
+[![GitHub](https://img.shields.io/badge/GitHub-chathurisandeepanialwis-181717?style=for-the-badge&logo=github)](https://github.com/chathurisandeepanialwis)
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-38bdf8?style=for-the-badge&logo=github)](https://chathurisandeepanialwis.github.io/linguistic-detective-by-hola-agent/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python)](https://www.python.org/)
+[![NLP](https://img.shields.io/badge/NLP-Text_Analysis-orange?style=for-the-badge)](nlp_analysis.py)
+[![Sinhala](https://img.shields.io/badge/Sinhala-%E0%B7%83%E0%B7%8A%E0%B6%BB%E0%B7%80-orange?style=for-the-badge)](nlp_analysis.py)
+[![English](https://img.shields.io/badge/English-EN-blue?style=for-the-badge)](nlp_analysis.py)
+[![MIT License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
+[![Built with Hola AI Agent](https://img.shields.io/badge/Built_with-Hola_AI_Agent-6C3CE1?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHJ4PSI0IiBmaWxsPSIjNkMzQ0UxIi8+PHBhdGggZD0iTTEyIDZMNiAxMmg0djRoNGE0IDQgMCAwMDAtOGwtMi0yeiIgZmlsbD0id2hpdGUiLz48L3N2Zz4=)](https://cloudgpu.io/agent/hola-ai-agent)
+[![GitHub](https://img.shields.io/badge/GitHub-chathurisandeepanialwis-181717?style=for-the-badge&logo=github)](https://github.com/chathurisandeepanialwis)
+
+---
+
+## About This Project
+
+**Linguistic Detective** is a beginner-friendly NLP toolkit for analysing Sinhala and English text. It provides word counting, sentence detection, word frequency analysis, lexical diversity metrics, and mixed-language (code-switching) detection — using only Python's standard library. No `pip install` required.
+
+Developed through human–AI collaboration at the **ICAC 2026 CloudGPU Workshop**, this project demonstrates what's possible when domain expertise meets agentic AI coding.
 
 | Metric | Value |
 |---|---|
 | **Lines of code** | ~3,300 across 8 modules + dashboard |
-| **Unit tests** | 142+ discoverable tests |
+| **Unit tests** | 149 discoverable tests |
 | **Cross-implementation assertions** | 336 (Python ↔ JavaScript parity) |
-| **Languages supported** | English, Sinhala, Mixed-language code-switching |
-| **External dependencies** | Zero — Python standard library only |
-| **Deployment** | GitHub Pages (static), local HTTP server, ngrok/cloudflared tunnels |
+| **Languages** | English, Sinhala, Mixed-language code-switching |
+| **Dependencies** | Zero — Python standard library only |
+| **Deployment** | GitHub Pages (live demo), local HTTP server, tunnels |
 | **License** | MIT |
 
----
+### Credits & Collaboration
 
-## Hola Agent Showcase
+This project was developed through **human–AI collaboration** at the **ICAC 2026 CloudGPU Workshop** as part of the [HOLA (Human–AI Collaborative Agents) research initiative](https://cloudgpu.io).
 
-This project is a living demonstration of what's possible when human domain expertise combines with agentic AI coding capability. It was developed through an iterative **human–AI collaborative workflow** at the ICAC 2026 CloudGPU Workshop as part of the [HOLA research initiative](https://cloudgpu.io).
+| Role | Contributor | Responsibility |
+|---|---|---|
+| **Project Concept & Linguistic Requirements** | [Chathuri Alwis](https://github.com/chathurisandeepanialwis) | Domain expertise, sample data curation, Unicode validation, quality assurance |
+| **Software Development & Implementation** | Hola Coder v1.36.0 (`hola-code-fast`) | All 8 Python modules, web dashboard, testing, debugging, documentation |
 
-### What This Showcases
-
-| Capability | How It's Demonstrated |
-|---|---|
-| **Zero-dependency implementation** | 8 Python modules using only `re`, `collections`, `os`, `json`, `csv`, `unicodedata` — no `pip install` needed |
-| **Unicode-aware programming** | Grapheme-aware tokenisation handles Sinhala combining characters (U+0D80–U+0DFF) that naive splitting would fragment |
-| **Cross-platform consistency** | Identical NLP logic implemented in both Python and JavaScript, verified by 336 cross-implementation assertions |
-| **Test-driven development** | Every feature has corresponding unit tests; bugs found during review drove targeted fixes plus new test cases |
-| **Documentation as first-class output** | README grew from a few lines to 900+ pages through continuous refinement alongside code changes |
-| **Iterative debugging** | Each bug fix (broken imports, misclassifications, edge-case failures) produced both a code correction and a new test case |
-| **Professional project structure** | MIT License, pyproject.toml, CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md, GitHub issue/PR templates |
-
-### The Collaboration Model
-
-```
-┌──────────────┐    specify     ┌──────────────┐
-│              │───────────────→│              │
-│   Human      │                │   Hola Agent │
-│   Researcher │←───────────────│   (Coder)    │
-│              │    review      │              │
-└──────────────┘                └──────────────┘
-       ↑                                │
-       │        refine                  ↓
-       └────────────────────────────────┘
-```
-
-Each cycle took 1–3 rounds: first round produced working but imperfect code, second round fixed bugs, third round polished edge cases. The process yielded **8 Python modules**, **7 test files**, a **web dashboard**, and **~1,300 lines of documentation**.
-
-### Why This Matters for Portfolio Builders
-
-If you're building a public portfolio project, this demonstrates that:
-
-1. **You can ship complete software** — not just scripts or tutorials, but a full toolkit with tests, docs, and deployment
-2. **You understand NLP fundamentals** — tokenisation, Unicode, lexical diversity, code-switching detection
-3. **You work effectively with AI tools** — the README documents the entire human-AI collaboration process transparently
-4. **You care about quality** — 142+ tests, cross-implementation verification, comprehensive error handling
-5. **You can handle multilingual challenges** — Sinhala Unicode processing is notoriously difficult; this tool solves real problems
+The development followed an iterative cycle: Chathuri specified requirements and reviewed outputs; Hola Coder implemented code, wrote tests, and fixed bugs. Each cycle typically took 1–3 rounds, producing **8 Python modules**, **7 test files**, a **web dashboard**, and comprehensive documentation.
 
 👉 **[Try the live demo](https://chathurisandeepanialwis.github.io/linguistic-detective-by-hola-agent/)** — no installation required.
 
@@ -402,26 +384,45 @@ Open your browser at `http://localhost:8080`, paste any text, and see real-time 
 
 ## Screenshots
 
-Screenshots of the dashboard will be added once the application is running. To capture your own, start the dashboard and take screenshots of each scenario below.
+Below are captures from the interactive web dashboard deployed on GitHub Pages. Each shows a different analysis scenario.
 
-### What to capture
+### Dashboard Home
 
-| Scenario | Filename | Description |
-|---|---|---|
-| **Dashboard Home** | `dashboard-home.png` | The landing page showing the text input area, sample language buttons (English, Sinhala, Mixed), and the initial loading state before any analysis is performed. |
-| **Full Analysis Results** | `analysis-results.png` | Complete results view after analysing a multi-sentence paragraph — six stat cards (Words, Sentences, Unique Words, TTR, Hapax Ratio, Avg Length), Top Words bar chart, Word Length Distribution histogram, Bigrams chart, and Vocabulary Metrics table. |
-| **English Text Analysis** | `english-analysis.png` | English-language analysis showing top words frequency, length distribution histogram, bigram pairs, and per-script breakdown with Latin characters highlighted. |
-| **Mixed-Language Detection** | `mixed-language.png` | Mixed-language detection alert displayed when both Sinhala and English text are present — segments colour-coded and labelled by detected language code (`SI` / `EN`). |
-| **Sinhala Text Analysis** | `sinhala-analysis.png` | Sinhala text analysis with per-script word frequency table showing Sinhala Unicode characters preserved correctly, alongside vowel/consonant/digit character statistics. |
-| **Bigrams Chart** | `bigrams-chart.png` | Horizontal bar chart of the most frequent adjacent word pairs (bigrams), useful for identifying common collocations and fixed expressions. |
+The clean landing page with text input area, sample language buttons (🇬🇧 English, 🇱🇰 Sinhala, 🌐 Mixed), and the "All Samples" view.
 
-### How to capture
+![Dashboard Home](screenshots/dashboard-home.png)
 
-1. Start the dashboard: `python3 dashboard.py`
-2. Open your browser at `http://localhost:8080`
-3. For each scenario, paste the appropriate sample text and click **Analyse**
-4. Use your OS screenshot tool (macOS: `Cmd+Shift+4`) to capture the full page
-5. Save as PNG in the `screenshots/` directory with the filename listed above
+### Full Analysis Results
+
+Complete results view after analysing a multi-sentence mixed-language paragraph — six stat cards, Top Words bar chart, Word Length Distribution histogram, Bigrams chart, and Vocabulary Metrics table.
+
+![Analysis Results](screenshots/analysis-results.png)
+
+### English Text Analysis
+
+English-language analysis showing top words frequency, length distribution, bigram pairs, and per-script breakdown.
+
+![English Analysis](screenshots/english-analysis.png)
+
+### Sinhala Text Analysis
+
+Sinhala text analysis with per-script word frequency table preserving Unicode characters correctly, alongside vowel/consonant/digit character statistics.
+
+![Sinhala Analysis](screenshots/sinhala-analysis.png)
+
+### Mixed-Language Detection
+
+Code-switching detection alert (orange banner) when both Sinhala and English text are present — segments colour-coded and labelled by detected language code.
+
+![Mixed Language](screenshots/mixed-language.png)
+
+### Bigrams Chart
+
+Horizontal bar chart of the most frequent adjacent word pairs (bigrams), revealing common collocations and fixed expressions.
+
+![Bigrams Chart](screenshots/bigrams-chart.png)
+
+> **Want your own screenshots?** See [ScreenshotGuide.md](ScreenshotGuide.md) for step-by-step instructions.
 
 ---
 
