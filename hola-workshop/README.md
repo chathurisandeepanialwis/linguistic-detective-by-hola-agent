@@ -441,33 +441,56 @@ In bilingual communities, speakers often alternate between languages mid-sentenc
 
 ## Human–AI Collaboration
 
-This project was built through a collaborative workflow between a human researcher and an AI coding agent.
+This project was built through an iterative collaborative workflow between a human researcher (domain expert) and an AI coding agent. Rather than one person writing code and another reviewing it, the process involved continuous back-and-forth: the human defined requirements, made architectural decisions, and validated linguistic accuracy; the AI implemented features, wrote tests, detected bugs, and managed repository infrastructure.
 
-### Chathuri Alwis (Human)
+### How the Collaboration Worked
 
-| Contribution | Details |
-|---|---|
-| **Domain expertise** | Defined linguistic requirements for Sinhala NLP — Unicode blocks, sentence terminators, stop-words |
-| **Architecture decisions** | Chose stdlib-only approach, grapheme-aware tokenisation strategy, mixed-language detection |
-| **Sample data curation** | Wrote all Sinhala and English sample texts |
-| **Linguistic validation** | Verified tokenisation, normalisation, and character-level analysis for Sinhala |
-| **Quality assurance** | Reviewed output, corrected misclassifications, refined stop-word lists |
+1. **Requirement Definition** — The human specified what the tool should do: word count, sentence count, word frequency, unique word count, Sinhala + English support, zero external dependencies.
+2. **Architecture Decisions** — The human chose stdlib-only approach, grapheme-aware tokenisation for Sinhala combining characters, and rule-based language detection. The AI proposed implementations aligned with these constraints.
+3. **Implementation Cycles** — The AI wrote source files (`nlp_analysis.py`, `sample_data.py`, `unicode_processing.py`, etc.) and unit tests. After each batch, the human reviewed output, identified misclassifications or edge-case failures, and requested corrections.
+4. **Linguistic Validation** — The human verified that Sinhala Unicode handling (NFC normalisation, U+0D80–U+0DFF range checking, U+0DF4 full-stop detection) produced correct results against known reference texts.
+5. **Test-Driven Refinement** — 38 unit tests were written to cover English, Sinhala, mixed-language, empty-input, whitespace-only, long-text, and special-character scenarios. Failed tests drove targeted fixes.
+6. **Documentation & Polish** — The AI authored comprehensive documentation; the human refined content, added research context, corrected inaccuracies, and approved final structure.
 
-### Hola Coder v1.36.0 (AI Agent)
+### Division of Labour
 
-| Contribution | Details |
-|---|---|
-| **Code implementation** | Wrote all Python source files and the web dashboard |
-| **Test suite** | Created 38 unit tests covering edge cases and consistency checks |
-| **Documentation** | Authored comprehensive README with feature tables and usage examples |
-| **Bug detection & fixes** | Identified broken imports, incorrect assertions, and logic errors |
-| **Repository management** | Set up `.gitignore`, clean commits, remote URLs, and GitHub templates |
+| Aspect | Human Researcher | AI Agent |
+|---|---|---|
+| **Domain expertise** | ✅ Defined linguistic requirements, curated sample data, validated Sinhala Unicode handling | ❌ Relied on human specifications |
+| **Architecture design** | ✅ Chose stdlib-only, grapheme-aware tokenisation, rule-based detection | ✅ Proposed concrete implementations within constraints |
+| **Code implementation** | ❌ Did not write code directly | ✅ Wrote all Python source files and web dashboard |
+| **Testing** | ✅ Reviewed test coverage, identified missing edge cases | ✅ Created 38 unit tests with assertions |
+| **Bug detection** | ✅ Found misclassifications in early outputs | ✅ Identified broken imports, incorrect logic, and fixed them |
+| **Repository management** | ✅ Set up GitHub repo, issues, PR templates | ✅ Configured `.gitignore`, clean commits, remote URLs |
+| **Documentation** | ✅ Refined content, added research context, approved structure | ✅ Authored comprehensive README, feature tables, usage examples |
+| **Quality assurance** | ✅ Final review, linguistic accuracy verification | ✅ Automated testing, consistency checks |
+
+### Why This Approach Matters
+
+Traditional software development separates "thinking" from "coding." This project demonstrates a more integrated model where domain expertise and coding capability are distributed across human and AI, each compensating for the other's weaknesses:
+
+- **The human** brings linguistic knowledge, cultural context, and quality judgment that no AI can fully replicate — especially for under-resourced languages like Sinhala.
+- **The AI** brings speed, systematic testing, and the ability to handle repetitive tasks (writing boilerplate, generating test cases, managing git history) that slow down human developers.
+- **Together**, they produce higher-quality work faster than either could alone — and the process itself is educational, as both parties learn about the other's capabilities and limitations.
 
 ---
 
 ## Acknowledgements
 
-Developed at the **ICAC 2026 CloudGPU Workshop** as part of the HOLA (Human–AI Collaborative Agents) research initiative.
+This project was developed at the **ICAC 2026 CloudGPU Workshop** as part of the **HOLA (Human–AI Collaborative Agents)** research initiative by [CloudGPU.io](https://cloudgpu.io).
+
+We thank:
+
+- **The HOLA research team** for providing the framework and tools that enabled effective human–AI collaboration.
+- **Workshop participants and mentors** whose feedback shaped the project requirements and scope.
+- **The open-source community** whose libraries and documentation informed our approach — even though this project uses only the Python standard library, the broader ecosystem provided invaluable learning resources.
+- **Sri Lankan language technology researchers** whose prior work on Sinhala NLP (Unicode standards, script analysis, morphological studies) laid the groundwork for understanding the challenges addressed here.
+
+Special recognition to **Hola Coder v1.36.0** (model: `hola-code-fast`), the AI coding agent that implemented this project under human direction. This project serves as a case study in practical human–AI collaborative software development for natural language processing of under-resourced languages.
+
+---
+
+## License
 
 ---
 
