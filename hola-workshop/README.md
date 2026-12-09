@@ -224,6 +224,44 @@ MIT — feel free to use, modify, and share.
 
 ---
 
+## Human–AI Collaboration
+
+This project was built through a collaborative workflow between a human researcher and an AI coding agent. Both parties contributed substantively; neither side could have completed the work alone.
+
+### Chathuri Alwis (Human)
+
+| Contribution | Details |
+|---|---|
+| **Domain expertise** | Defined the linguistic requirements for Sinhala NLP — Unicode blocks, sentence terminators, stop-words, code-switching patterns |
+| **Architecture decisions** | Chose stdlib-only approach, grapheme-aware tokenisation strategy, and mixed-language segment detection algorithm |
+| **Sample data curation** | Wrote all Sinhala and English sample texts used throughout the project |
+| **Linguistic validation** | Verified that tokenisation, normalisation, and character-level analysis produce correct results for Sinhala morphology |
+| **Quality assurance** | Reviewed output at each stage, corrected misclassifications, and refined stop-word lists |
+| **Project direction** | Set goals, prioritised features, and made final decisions on scope and design trade-offs |
+
+### Hola Coder (AI Agent)
+
+| Contribution | Details |
+|---|---|
+| **Code implementation** | Wrote all Python source files (`nlp_analysis.py`, `unicode_processing.py`, `language_detection.py`, `core_metrics.py`, `advanced_metrics.py`, `export.py`, `dashboard.py`) |
+| **Test suite** | Created 38 unit tests covering edge cases, empty inputs, Unicode preservation, and consistency checks |
+| **Documentation** | Authored this README with feature tables, usage examples, linguistics explanations, and limitations section |
+| **Bug detection & fixes** | Identified broken dashboard imports, incorrect test assertions, and word-count logic errors — then applied targeted fixes |
+| **Repository management** | Created `.gitignore`, staged clean commits, updated remote URLs, and prepared the repo for GitHub publication |
+| **CLI demo** | Built the runnable demo script that showcases English, Sinhala, and mixed text side by side |
+
+### How the collaboration worked
+
+1. **I described the goal** — build a beginner-friendly NLP tool for Sinhala and English with zero dependencies.
+2. **Hola Coder produced code** — wrote modules, tests, and documentation in a single pass.
+3. **I reviewed and corrected** — caught incorrect test expectations, fixed word-count logic, verified Sinhala output.
+4. **Hola Coder iterated** — applied fixes, rewrote the README, prepared the repository for publishing.
+5. **We repeated** until all 38 tests passed and the application ran correctly.
+
+No external LLM APIs were called during development. The AI agent operated entirely within the terminal using code tools.
+
+---
+
 ## Publishing
 
 To push to GitHub:
