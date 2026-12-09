@@ -465,13 +465,20 @@ This project was built through an iterative collaborative workflow between a hum
 | **Documentation** | ✅ Refined content, added research context, approved structure | ✅ Authored comprehensive README, feature tables, usage examples |
 | **Quality assurance** | ✅ Final review, linguistic accuracy verification | ✅ Automated testing, consistency checks |
 
-### Why This Approach Matters
+### Chathuri Alwis — Project Concept, Linguistic Requirements & Human Oversight
 
-Traditional software development separates "thinking" from "coding." This project demonstrates a more integrated model where domain expertise and coding capability are distributed across human and AI, each compensating for the other's weaknesses:
+This project originated from **Chathuri Alwis**, who conceived the overall idea, defined the linguistic requirements, and provided continuous human oversight throughout development. Specific contributions include:
 
-- **The human** brings linguistic knowledge, cultural context, and quality judgment that no AI can fully replicate — especially for under-resourced languages like Sinhala.
-- **The AI** brings speed, systematic testing, and the ability to handle repetitive tasks (writing boilerplate, generating test cases, managing git history) that slow down human developers.
-- **Together**, they produce higher-quality work faster than either could alone — and the process itself is educational, as both parties learn about the other's capabilities and limitations.
+| Contribution | Details |
+|---|---|
+| **Project concept** | Conceived the vision for a beginner-friendly Sinhala + English NLP tool with zero external dependencies, designed to be accessible to students and researchers without advanced programming backgrounds |
+| **Linguistic requirements** | Defined precise requirements for Sinhala text processing — Unicode code blocks (U+0D80–U+0DFF), sentence terminators including the Sinhala full-stop (U+0DF4), stop-word lists, grapheme-cluster awareness, and NFC normalisation expectations |
+| **Architecture decisions** | Made key design choices: stdlib-only approach to eliminate dependency barriers, whitespace-based tokenisation as a pedagogically clear starting point, rule-based language detection over ML models for simplicity and transparency |
+| **Sample data curation** | Wrote all Sinhala and English sample texts used throughout the project, ensuring they cover simple sentences, paragraphs, questions, punctuation variations, and mixed-language code-switching scenarios |
+| **Human oversight** | Reviewed every AI-generated output, identified misclassifications and edge-case failures, requested corrections, refined stop-word lists, validated Unicode handling against known reference texts, and approved the final documentation structure |
+| **Quality assurance** | Performed linguistic accuracy verification across all functions, ensured Sinhala characters were preserved correctly in frequency outputs, and confirmed consistency between word counts and frequency sums |
+
+Without this human direction — the conceptual framing, linguistic expertise, and critical review — the AI agent would have produced code without the cultural and linguistic grounding necessary for meaningful Sinhala NLP. This project demonstrates that effective AI-assisted development requires not just coding capability on both sides, but sustained human judgment over what constitutes correct, useful, and culturally appropriate results.
 
 ---
 
@@ -487,10 +494,6 @@ We thank:
 - **Sri Lankan language technology researchers** whose prior work on Sinhala NLP (Unicode standards, script analysis, morphological studies) laid the groundwork for understanding the challenges addressed here.
 
 Special recognition to **Hola Coder v1.36.0** (model: `hola-code-fast`), the AI coding agent that implemented this project under human direction. This project serves as a case study in practical human–AI collaborative software development for natural language processing of under-resourced languages.
-
----
-
-## License
 
 ---
 
