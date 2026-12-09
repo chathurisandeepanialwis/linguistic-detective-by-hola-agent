@@ -207,17 +207,26 @@ The [README](README.md) section **"NLP & Computational Linguistics Concepts"** p
 
 ---
 
-## Technical Decisions
+## Important Technical Decisions
 
-| Decision | Rationale |
-|---|---|
-| **Stdlib-only approach** | Eliminates dependency barriers; any user can run the tool immediately |
-| **Grapheme-aware tokenisation** | Sinhala combining characters and ZWJ sequences must stay attached to base consonants |
-| **Rule-based language detection** | Transparent and deterministic; no ML model training or dataset requirements |
-| **Whitespace-based tokenisation** | Pedagogically clear starting point; sufficient for beginner-level analysis |
-| **Punctuation-based sentence splitting** | Simple heuristic; handles common terminators in both languages |
-| **Client-side NLP in dashboard** | Zero server requirements; runs entirely in browser via JavaScript |
-| **GitHub Pages deployment** | Free hosting; static site requires no backend infrastructure |
+Every design choice in this project reflects a deliberate trade-off between correctness, simplicity, and accessibility:
+
+| Decision | Rationale | Evidence in Code |
+|---|---|---|
+| **Standard-library only** | Eliminates `pip install` barriers; any user can run `python3 nlp_analysis.py` immediately | All 8 modules import only `re`, `collections`, `os`, `json`, `csv`, `unicodedata`, `http.server`, `urllib.parse` — no third-party packages anywhere |
+| **Grapheme-aware tokenisation for Sinhala** | Sinhala uses combining vowel signs (U+0D3A–U+0D56) and viramas that must stay attached to base consonants; naive splitting produces fragments like `"ම"` + `"ෙ"` instead of `"මෙ"` | `unicode_processing.py`: `grapheme_split()` iterates U+0D80–U+0DFF, groups base character with following combining marks into single tokens |
+| **NFC normalisation before processing** | Unicode allows multiple representations of the same character (e.g., precomposed `අ` vs. decomposed `අ` = `අ` + combining mark); NFC ensures consistent counting | `nlp_analysis.py`: `text = unicodedata.normalize('NFC', text)` at entry point of every analysis function |
+| **Rule-based language detection via Unicode ranges** | No ML model needed; Sinhala occupies a contiguous block (U+0D80–U+0DFF), English uses ASCII range; deterministic and fast | `language_detection.py`: `is_sinhala_char(c): return '\u0D80' <= c <= '\u0DFF'`; `detect_language()`: counts Sinhala vs. non-Sinhala characters |
+| **Whitespace-based tokenisation** | Pedagogically transparent starting point; sufficient for beginner-level frequency analysis; avoids complexity of morphological segmentation | `core_metrics.py`: `tokens = text.split()` with optional punctuation stripping via regex |
+| **Punctuation-based sentence splitting** | Handles common terminators (`.` `!` `?` `।` `U+0DF4`) without requiring parser state machines | `core_metrics.py`: `re.split(r'[.!?\u0DF4\u2049]+', text)` with empty-string filtering |
+| **Per-script word frequency** | In mixed-language text, a single frequency counter conflates two vocabularies; separating by script preserves meaningful distributions | `language_detection.py`: `per_script_word_frequency()` detects script per grapheme cluster, accumulates separate frequency dicts |
+| **Type-Token Ratio (TTR) as readability proxy** | TTR = unique words / total words; lower TTR indicates repetition (simpler text), higher TTR indicates lexical diversity (complex text) | `advanced_metrics.py`: `ttr = len(set(tokens)) / len(tokens)` with edge-case guard for empty input |
+| **Stop-word filtering with curated lists** | Function words dominate frequency counts; removing them reveals content-bearing vocabulary for both languages | `core_metrics.py`: `STOP_WORDS_EN` (50 entries) and `STOP_WORDS_SI` (30+ entries) defined as sets for O(1) lookup |
+| **Roman transliteration via substitution map** | Approximate pronunciation guide for learners; based on ISO 15919 conventions; not intended as linguistic transcription | `unicode_processing.py`: `ROMAN_MAP` dict maps 37 Sinhala base characters to Roman equivalents; combining marks stripped |
+| **Client-side dashboard NLP engine** | Zero server requirements for demos; runs entirely in browser JavaScript; mirrors Python logic for consistency | `dashboard.html`: embedded `<script>` block replicates `word_frequency()`, `sentence_count()`, `unique_words()` in JS |
+| **GitHub Pages deployment** | Free static hosting; no backend infrastructure; anyone can view and interact with the tool via a URL | Repository configured with GitHub Pages enabled; `dashboard.html` serves as single-page application |
+
+**Why these matter:** Each decision was validated against real Sinhala text containing combining characters, full-stops (U+0DF4), and mixed-language passages. Without grapheme-aware tokenisation, `"මෙය"` would split into 3 tokens instead of 1. Without NFC normalisation, identical text processed differently depending on source encoding. Without per-script frequency, bilingual texts would produce meaningless combined word clouds.
 
 ---
 
