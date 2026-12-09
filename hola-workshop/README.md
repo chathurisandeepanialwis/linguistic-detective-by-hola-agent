@@ -503,61 +503,69 @@ In bilingual communities, speakers often alternate between languages mid-sentenc
 
 ---
 
-## Human–AI Collaboration
+## Development Process — Built with Hola Coder
 
-This project was built through an iterative collaborative workflow between a human researcher (domain expert) and an AI coding agent. Rather than one person writing code and another reviewing it, the process involved continuous back-and-forth: the human defined requirements, made architectural decisions, and validated linguistic accuracy; the AI implemented features, wrote tests, detected bugs, and managed repository infrastructure.
+This project was developed entirely through a human–AI collaborative workflow at the **ICAC 2026 CloudGPU Workshop** as part of the **HOLA (Human–AI Collaborative Agents)** research initiative by [CloudGPU.io](https://cloudgpu.io). Rather than one person writing code and another reviewing it, the process involved continuous back-and-forth between a human domain expert and an AI coding agent.
 
-### How the Collaboration Worked
+### Who Was Involved
 
-1. **Requirement Definition** — The human specified what the tool should do: word count, sentence count, word frequency, unique word count, Sinhala + English support, zero external dependencies.
-2. **Architecture Decisions** — The human chose stdlib-only approach, grapheme-aware tokenisation for Sinhala combining characters, and rule-based language detection. The AI proposed implementations aligned with these constraints.
-3. **Implementation Cycles** — The AI wrote source files (`nlp_analysis.py`, `sample_data.py`, `unicode_processing.py`, etc.) and unit tests. After each batch, the human reviewed output, identified misclassifications or edge-case failures, and requested corrections.
-4. **Linguistic Validation** — The human verified that Sinhala Unicode handling (NFC normalisation, U+0D80–U+0DFF range checking, U+0DF4 full-stop detection) produced correct results against known reference texts.
-5. **Test-Driven Refinement** — 38 unit tests were written to cover English, Sinhala, mixed-language, empty-input, whitespace-only, long-text, and special-character scenarios. Failed tests drove targeted fixes.
-6. **Documentation & Polish** — The AI authored comprehensive documentation; the human refined content, added research context, corrected inaccuracies, and approved final structure.
+| Role | Person / Agent | Model | Responsibility |
+|---|---|---|---|
+| **Human Researcher** | Chathuri Alwis | — | Domain expertise, requirements definition, linguistic validation, quality assurance |
+| **AI Coding Agent** | Hola Coder v1.36.0 | `hola-code-fast` | Code implementation, testing, debugging, documentation, repository management |
+
+### How It Worked
+
+The development followed an iterative cycle repeated across multiple rounds:
+
+1. **Requirements** — Chathuri specified what the tool should do: word count, sentence count, word frequency, unique word count, Sinhala + English support, zero external dependencies.
+2. **Architecture** — Chathuri chose the stdlib-only approach, grapheme-aware tokenisation for Sinhala combining characters, and rule-based language detection. Hola Coder proposed concrete implementations aligned with these constraints.
+3. **Implementation** — Hola Coder wrote source files (`nlp_analysis.py`, `sample_data.py`, `unicode_processing.py`, `language_detection.py`, `core_metrics.py`, `advanced_metrics.py`, `export.py`, `dashboard.py`) and corresponding unit tests.
+4. **Review** — Chathuri reviewed every AI-generated output, identified misclassifications or edge-case failures, and requested corrections.
+5. **Correction** — Hola Coder identified broken imports, incorrect logic, and edge-case failures; each bug found and fixed drove targeted refinements.
+6. **Validation** — Chathuri verified that Sinhala Unicode handling (NFC normalisation, U+0D80–U+0DFF range checking, U+0DF4 full-stop detection) produced correct results against known reference texts.
+7. **Polish** — Hola Coder authored comprehensive documentation; Chathuri refined content, added research context, corrected inaccuracies, and approved final structure.
 
 ### Division of Labour
 
 | Aspect | Human Researcher | AI Agent |
 |---|---|---|
-| **Domain expertise** | ✅ Defined linguistic requirements, curated sample data, validated Sinhala Unicode handling | ❌ Relied on human specifications |
-| **Architecture design** | ✅ Chose stdlib-only, grapheme-aware tokenisation, rule-based detection | ✅ Proposed concrete implementations within constraints |
-| **Code implementation** | ❌ Did not write code directly | ✅ Wrote all Python source files and web dashboard |
-| **Testing** | ✅ Reviewed test coverage, identified missing edge cases | ✅ Created 38 unit tests with assertions |
-| **Bug detection** | ✅ Found misclassifications in early outputs | ✅ Identified broken imports, incorrect logic, and fixed them |
-| **Repository management** | ✅ Set up GitHub repo, issues, PR templates | ✅ Configured `.gitignore`, clean commits, remote URLs |
-| **Documentation** | ✅ Refined content, added research context, approved structure | ✅ Authored comprehensive README, feature tables, usage examples |
-| **Quality assurance** | ✅ Final review, linguistic accuracy verification | ✅ Automated testing, consistency checks |
+| **Domain expertise** | ✅ Linguistic requirements, sample data curation, Unicode validation | ❌ Relied on human specifications |
+| **Architecture design** | ✅ Stdlib-only, grapheme-aware tokenisation, rule-based detection | ✅ Concrete implementations within constraints |
+| **Code implementation** | ❌ Did not write code directly | ✅ All 8 Python modules + web dashboard |
+| **Testing** | ✅ Reviewed coverage, identified missing edge cases | ✅ 38 unit tests with assertions |
+| **Bug detection** | ✅ Misclassifications in early outputs | ✅ Broken imports, incorrect logic, edge cases |
+| **Repository management** | ✅ GitHub repo setup, issue/PR templates | ✅ `.gitignore`, clean commits, remote URLs |
+| **Documentation** | ✅ Refined content, research context, approval | ✅ Comprehensive README, feature tables, examples |
+| **Quality assurance** | ✅ Linguistic accuracy, final review | ✅ Automated testing, consistency checks |
 
-### Chathuri Alwis — Project Concept, Linguistic Requirements & Human Oversight
+### Key Technical Contributions
 
-This project originated from **Chathuri Alwis**, who conceived the overall idea, defined the linguistic requirements, and provided continuous human oversight throughout development. Specific contributions include:
+**Hola Coder delivered:**
 
-| Contribution | Details |
-|---|---|
-| **Project concept** | Conceived the vision for a beginner-friendly Sinhala + English NLP tool with zero external dependencies, designed to be accessible to students and researchers without advanced programming backgrounds |
-| **Linguistic requirements** | Defined precise requirements for Sinhala text processing — Unicode code blocks (U+0D80–U+0DFF), sentence terminators including the Sinhala full-stop (U+0DF4), stop-word lists, grapheme-cluster awareness, and NFC normalisation expectations |
-| **Architecture decisions** | Made key design choices: stdlib-only approach to eliminate dependency barriers, whitespace-based tokenisation as a pedagogically clear starting point, rule-based language detection over ML models for simplicity and transparency |
-| **Sample data curation** | Wrote all Sinhala and English sample texts used throughout the project, ensuring they cover simple sentences, paragraphs, questions, punctuation variations, and mixed-language code-switching scenarios |
-| **Human oversight** | Reviewed every AI-generated output, identified misclassifications and edge-case failures, requested corrections, refined stop-word lists, validated Unicode handling against known reference texts, and approved the final documentation structure |
-| **Quality assurance** | Performed linguistic accuracy verification across all functions, ensured Sinhala characters were preserved correctly in frequency outputs, and confirmed consistency between word counts and frequency sums |
+- **8 Python modules** covering core metrics, advanced metrics, Unicode processing, language detection, CSV/JSON export, and an interactive web dashboard
+- **Grapheme-aware tokenisation** that keeps Sinhala combining characters and ZWJ sequences attached to base consonants
+- **Unicode normalisation** (NFC/NFD conversion) for consistent Sinhala text processing
+- **Rule-based language detection** using Unicode range checking (U+0D80–U+0DFF for Sinhala)
+- **Mixed-language segmentation** that identifies contiguous same-script segments within bilingual text
+- **Advanced metrics**: Type-Token Ratio, hapax legomena ratio, word length statistics, bigrams, trigrams, Sinhala character stats
+- **38 unit tests** spanning English, Sinhala, mixed-language, empty-input, whitespace-only, long-text, and special-character scenarios
+- **Interactive web dashboard** with Chart.js visualisations, deployable locally or via ngrok/cloudflared tunnels
+- **GitHub Pages deployment** with a client-side JavaScript NLP engine for zero-install demos
 
-Without this human direction — the conceptual framing, linguistic expertise, and critical review — the AI agent would have produced code without the cultural and linguistic grounding necessary for meaningful Sinhala NLP. This project demonstrates that effective AI-assisted development requires not just coding capability on both sides, but sustained human judgment over what constitutes correct, useful, and culturally appropriate results.
+**Chathuri contributed:**
 
----
+- **Project concept** — Vision for a beginner-friendly Sinhala + English NLP tool with zero external dependencies
+- **Linguistic requirements** — Precise specifications for Unicode code blocks, sentence terminators (including U+0DF4 full-stop), stop-word lists, grapheme-cluster awareness, NFC normalisation
+- **Sample data** — All Sinhala and English sample texts covering simple sentences, paragraphs, questions, punctuation variations, and mixed-language code-switching
+- **Linguistic validation** — Verified Unicode handling, stop-word lists, and Sinhala character extraction against known reference texts
+- **Critical review** — Identified misclassifications, requested corrections, refined stop-word lists, and approved final documentation
 
-## Origin — ICAC 2026 CloudGPU Workshop
+### Why This Approach Matters
 
-This project originated at the **ICAC 2026 CloudGPU Workshop** as part of the **HOLA (Human–AI Collaborative Agents)** research initiative by [CloudGPU.io](https://cloudgpu.io). The workshop brought together researchers, developers, and educators to explore practical applications of human–AI collaborative agents in natural language processing and other domains.
+Without human direction — the conceptual framing, linguistic expertise, and critical review — the AI agent would have produced code without the cultural and linguistic grounding necessary for meaningful Sinhala NLP. Conversely, without AI implementation capability, the human researcher would have needed to write all 8 modules, 38 tests, and extensive documentation manually.
 
-The project was conceived by **Chathuri Alwis**, who defined the vision for a beginner-friendly Sinhala + English NLP tool with zero external dependencies. Working alongside **Hola Coder v1.36.0** (model: `hola-code-fast`), an AI coding agent from CloudGPU.io, the project evolved through an iterative collaborative workflow: Chathuri specified linguistic requirements, curated sample texts, validated Unicode handling, and reviewed every output; Hola Coder implemented all 8 Python modules, wrote 38+ unit tests, managed repository infrastructure, and authored documentation.
-
-### What Happened at the Workshop
-
-1. **Concept** — Chathuri identified a gap: beginner-friendly NLP tools for Sinhala were scarce, and existing solutions required heavy external dependencies. The goal was a stdlib-only tool accessible to students and researchers without advanced programming backgrounds.
-2. **Collaboration** — The HOLA framework enabled real-time back-and-forth between human and AI: requirements → implementation → review → correction → refinement. Each bug found and fixed drove targeted improvements.
-3. **Validation** — Sinhala Unicode handling (NFC normalisation, U+0D80–U+0DFF range checking, U+0DF4 full-stop detection) was verified against known reference texts. Failed tests directly drove code corrections.
-4. **Delivery** — The final product includes 8 source modules, a web dashboard, 38 unit tests, comprehensive documentation, and a live demo deployed on GitHub Pages — all built using only the Python standard library.
+This project demonstrates that effective AI-assisted development requires not just coding capability on both sides, but sustained human judgment over what constitutes correct, useful, and culturally appropriate results.
 
 ### Acknowledgements
 

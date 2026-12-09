@@ -197,16 +197,9 @@ git push origin feature/my-feature
 
 ---
 
-## Human–AI Collaboration Model
+## Human–AI Collaboration
 
-This project was developed through an iterative collaborative workflow between:
-
-| Role | Person/Agent | Responsibility |
-|---|---|---|
-| **Domain Expert** | Chathuri Alwis | Defined requirements, curated sample data, validated Sinhala Unicode handling, reviewed every output, identified misclassifications |
-| **AI Coding Agent** | Hola Coder v1.36.0 (`hola-code-fast`) | Implemented all 8 Python modules, wrote 149+ unit tests, managed repository infrastructure, authored documentation |
-
-The process involved continuous back-and-forth: human defined requirements and made architectural decisions; AI implemented features, wrote tests, detected bugs, and managed repository setup. Each bug found and fixed drove targeted corrections, ensuring reliability.
+For the full development process narrative, see the [README](README.md) section **"Development Process — Built with Hola Coder"**, which details the iterative workflow, division of labour, key technical contributions, and why this approach matters.
 
 ---
 
