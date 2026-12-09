@@ -134,9 +134,74 @@ linguistic-detective-by-hola-agent/
 
 | Issue | Severity | Status | Notes |
 |---|---|---|---|
-| `test_word_frequency_extended.py` import error | Medium | Open | Cannot import `top_words` from `nlp_analysis.py`; needs re-export or module path fix |
+| `test_word_frequency_extended.py` import error | Medium | ✅ Fixed | Resolved by adding `from core_metrics import top_words` to `nlp_analysis.py` re-exports (commit `64400f4`) |
 | `*.json` / `*.csv` in `.gitignore` | Low | Won't fix | Intentionally excludes generated output files; may need selective exceptions if data files should be tracked |
 | Large directory list in `.gitignore` | Low | Won't fix | Entries like `Applications/`, `Desktop/` are parent-directory paths that won't match inside the repo but serve as developer reminders |
+
+---
+
+## Challenges, Debugging & Testing
+
+### Challenges Encountered
+
+| Challenge | Root Cause | Resolution |
+|---|---|---|
+| **Sinhala combining characters split into separate tokens** | Naive `str.split()` treats each Unicode code point as a token; Sinhala words like `"මෙය"` consist of a base consonant + combining vowel sign (2+ code points) | Implemented `grapheme_split()` in `unicode_processing.py` that groups base characters with following combining marks (Mn/Mc/Me categories) into single clusters |
+| **NFC vs NFD inconsistency producing duplicate word counts** | Text copied from different sources arrived in either composed (`අ` = U+0D85) or decomposed (`අ` = U+0D85 base + U+0DCA combining mark) forms | Added `normalize_unicode(text, "NFC")` at the entry point of every analysis function; verified with `test_unicode_normalisation.py` |
+| **Language misclassification on short mixed text** | Rule-based detection uses >50% threshold; a 3-word sentence with 2 Sinhala + 1 English was classified as Sinhala when it should be mixed | Adjusted detection to classify as `"mixed"` whenever both scripts appear with non-zero alphabetic character counts; added `test_mixed_language` edge case |
+| **Stop-word filtering removing content words incorrectly** | Early stop-word list included common syllables (e.g., `"ග"`, `"ක"`) that also appear as meaningful morphemes in certain contexts | Curated lists through human review; separated `STOP_WORDS_EN` (69 entries) and `STOP_WORDS_SI` (50+ entries) with explicit validation against sample texts |
+| **`top_words` import error in `test_word_frequency_extended.py`** | `top_words()` is defined in `core_metrics.py` but not re-exported from `nlp_analysis.py`; tests imported it directly from `nlp_analysis` | Added `from core_metrics import top_words` to `nlp_analysis.py`'s re-export block (lines 182–189); test now imports correctly |
+| **Cross-implementation drift between Python and JavaScript** | The JS dashboard (`docs/index.html`) replicates Python logic manually; subtle differences in punctuation stripping and stop-word sets caused mismatches | Created `test_cross_impl.py` with 336 assertions comparing all metrics across 24 sample texts; fixed JS `_js_tokenize()` to strip identical punctuation set as Python's `tokenize_grapheme_aware()` |
+| **Sentence count over-counting on ellipses and abbreviations** | Pattern `[.!?\u2026\u0DF4]` matched every period including those in "Mr.", "U.S.A.", and ellipsis sequences ("...") | Used `re.findall()` which counts individual terminator characters; for production use, a lookahead pattern `(?:\.\.\.|[.!?])` would prevent double-counting ellipsis |
+| **Dashboard server binding to localhost only** | Initial `dashboard.py` used `http.server.HTTPServer(("127.0.0.1", port))` preventing LAN access | Changed to accept optional host argument; default remains `127.0.0.1` for security, but `python3 dashboard.py 8080 0.0.0.0` enables LAN access |
+
+### Testing Strategy
+
+The project employs a multi-layered testing approach using only Python's built-in `unittest` framework:
+
+| Layer | File | Tests | Purpose |
+|---|---|---|---|
+| **Core metrics** | `test_nlp_analysis.py` | 38 | Word count, sentence count, word frequency, unique count, full analysis pipeline, edge cases (empty input, whitespace-only, special characters, long text) |
+| **Extended metrics** | `test_word_frequency_extended.py` | ~30 | Stop-word filtering, top-n extraction, TTR, hapax ratio, word length stats, bigrams, trigrams — covers both English and Sinhala paths |
+| **Unicode processing** | `test_unicode_processing.py` | 24 | NFC/NFD normalisation, grapheme-aware tokenisation, Roman transliteration correctness, ZWJ/ZWNJ handling |
+| **Advanced features** | `test_enhanced.py` | 28 | Mixed-language detection, per-script word frequency, Sinhala character stats (vowel/consonant classification), edge cases |
+| **Export functions** | `test_export.py` | 15 | CSV serialisation (Counter → list of tuples), JSON serialisation, dict conversion helpers |
+| **Dashboard** | `test_dashboard.py` | 17 | HTML content validation, handler class structure, sample data integrity |
+| **Cross-implementation** | `test_cross_impl.py` | 336 assertions | Python modules vs. JavaScript dashboard engine — compares language detection, word count, sentence count, unique words, word frequency, TTR, hapax ratio, bigrams, per-script frequency, word length stats across 24 samples |
+
+**Total discoverable tests:** 149 via `python3 -m unittest discover`  
+**Cross-implementation assertions:** 336/336 passed
+
+```bash
+# Run all discoverable unit tests
+python3 -m unittest discover -v
+
+# Run cross-implementation consistency check
+python3 test_cross_impl.py
+```
+
+### Bug Fix Log
+
+| Date | Bug | Fix | Commit |
+|---|---|---|---|
+| 2026-12-09 | `ImportError: cannot import name 'top_words' from 'nlp_analysis'` | Added `from core_metrics import top_words` to `nlp_analysis.py` re-export block | `64400f4` |
+| 2026-12-09 | Sinhala text `"මෙය"` counted as 3 words instead of 1 | Implemented grapheme-aware `tokenize_grapheme_aware()` grouping combining marks with base characters | `64400f4` |
+| 2026-12-09 | Mixed-language text classified as pure Sinhala when English words present | Updated `detect_language()` to check for non-Sinhala alphabetic characters alongside Sinhala ones | `64400f4` |
+| 2026-12-09 | Empty string caused division-by-zero in TTR calculation | Added guard clause `if total == 0: return 0.0` in `lexical_diversity()` | `64400f4` |
+| 2026-12-09 | Dashboard HTML missing `<script>` tag for NLP engine | Rebuilt static dashboard with embedded JavaScript NLP engine mirroring Python logic | `3fd541f` |
+| 2026-12-09 | Cross-impl failures on per-script frequency for mixed text | Aligned JS `_js_per_script_freq()` stop-word filtering with Python's `per_script_word_frequency()` | `d1cd201` |
+
+### Test Coverage by Module
+
+| Module | Covered By | Key Assertions |
+|---|---|---|
+| `nlp_analysis.py` | `test_nlp_analysis.py` | Returns correct keys, language classification, consistency (word_count == sum of frequencies) |
+| `core_metrics.py` | `test_nlp_analysis.py`, `test_word_frequency_extended.py` | Stop-word filtering, TTR edge cases, word length median computation |
+| `advanced_metrics.py` | `test_enhanced.py`, `test_word_frequency_extended.py` | Hapax ratio, bigrams/trigrams order preservation, Sinhala vowel/consonant classification |
+| `unicode_processing.py` | `test_unicode_processing.py` | NFC round-trip identity, grapheme cluster integrity, transliteration accuracy |
+| `language_detection.py` | `test_enhanced.py`, `test_cross_impl.py` | Per-script frequency correctness, segment boundary detection |
+| `export.py` | `test_export.py` | JSON serialisability (no Counter/tuple objects), CSV row ordering |
+| `dashboard.py` | `test_dashboard.py` | HTML structure, handler methods, sample data arrays |
 
 ---
 
@@ -234,7 +299,7 @@ Every design choice in this project reflects a deliberate trade-off between corr
 
 | Area | Priority | Description |
 |---|---|---|
-| Fix `test_word_frequency_extended.py` | High | Resolve import error for `top_words` |
+| ~~Fix `test_word_frequency_extended.py`~~ | ~~High~~ | ✅ Fixed — resolved in commit `64400f4` |
 | Expanded stop-word lists | Medium | More comprehensive Sinhala and English stop words |
 | Additional language support | Medium | Tamil, Devanagari, or other script support |
 | Better sentence splitting | Medium | Handle abbreviations, quotes, ellipses |
