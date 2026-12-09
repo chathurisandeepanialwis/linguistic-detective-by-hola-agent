@@ -431,9 +431,9 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
   /* Footer */
   .footer {
     text-align: center;
-    padding: 1.5rem;
+    padding: 1rem;
     color: var(--muted);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     border-top: 1px solid var(--border);
     margin-top: 2rem;
   }
@@ -779,7 +779,7 @@ document.getElementById('textInput').addEventListener('keydown', e => {
 </script>
 
 <div class="footer">
-  Built with <a href="https://cloudgpu.io" target="_blank" rel="noopener">Hola AI Agent</a> by CloudGPU · Linguistic Detective
+  Built with <a href="https://cloudgpu.io/agent/hola-ai-agent" target="_blank" rel="noopener">Hola Coder v1.36.0</a> · CloudGPU.io
 </div>
 
 </body>
