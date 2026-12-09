@@ -10,11 +10,6 @@
 
 A **beginner-friendly** Python application for Natural Language Processing (NLP) on Sinhala and English text. Detect patterns, count words, analyse frequencies, and explore lexical diversity — all with zero external dependencies.
 
-<div align="center">
-  <img src="screenshots/dashboard-home.png" alt="Linguistic Detective Dashboard" width="650">
-  <br><em>Sinhala & English NLP Dashboard — live analysis with Chart.js visualisations</em>
-</div>
-
 ---
 
 ## Quick Start
@@ -195,67 +190,26 @@ Available samples:
 
 ## Screenshots
 
-The following screenshots showcase the dashboard across different analysis scenarios. All were captured using the built-in web server (`python3 dashboard.py`).
+Screenshots of the dashboard will be added once the application is running. To capture your own, start the dashboard and take screenshots of each scenario below.
 
----
+### What to capture
 
-### Dashboard Home
+| Scenario | Filename | Description |
+|---|---|---|
+| **Dashboard Home** | `dashboard-home.png` | The landing page showing the text input area, sample language buttons (English, Sinhala, Mixed), and the initial loading state before any analysis is performed. |
+| **Full Analysis Results** | `analysis-results.png` | Complete results view after analysing a multi-sentence paragraph — six stat cards (Words, Sentences, Unique Words, TTR, Hapax Ratio, Avg Length), Top Words bar chart, Word Length Distribution histogram, Bigrams chart, and Vocabulary Metrics table. |
+| **English Text Analysis** | `english-analysis.png` | English-language analysis showing top words frequency, length distribution histogram, bigram pairs, and per-script breakdown with Latin characters highlighted. |
+| **Mixed-Language Detection** | `mixed-language.png` | Mixed-language detection alert displayed when both Sinhala and English text are present — segments colour-coded and labelled by detected language code (`SI` / `EN`). |
+| **Sinhala Text Analysis** | `sinhala-analysis.png` | Sinhala text analysis with per-script word frequency table showing Sinhala Unicode characters preserved correctly, alongside vowel/consonant/digit character statistics. |
+| **Bigrams Chart** | `bigrams-chart.png` | Horizontal bar chart of the most frequent adjacent word pairs (bigrams), useful for identifying common collocations and fixed expressions. |
 
-The landing page showing the text input area, sample language buttons (English, Sinhala, Mixed), and the initial loading state before any analysis is performed.
+### How to capture
 
-![Dashboard Home](screenshots/dashboard-home.png)
-
-*Figure 1: Dashboard home screen with input textarea and sample data buttons.*
-
----
-
-### Full Analysis Results
-
-Complete results view after analysing a multi-sentence paragraph — six stat cards (Words, Sentences, Unique Words, TTR, Hapax Ratio, Avg Length), Top Words bar chart, Word Length Distribution histogram, Bigrams chart, and Vocabulary Metrics table.
-
-![Analysis Results](screenshots/analysis-results.png)
-
-*Figure 2: Full analysis output with all metrics, charts, and frequency tables displayed simultaneously.*
-
----
-
-### English Text Analysis
-
-English-language analysis showing top words frequency, length distribution histogram, bigram pairs, and per-script breakdown with Latin characters highlighted in the vocabulary metrics table.
-
-![English Analysis](screenshots/english-analysis.png)
-
-*Figure 3: English text analysis — word frequency, length distribution, and script-level breakdown.*
-
----
-
-### Mixed-Language Detection
-
-Mixed-language detection alert displayed when both Sinhala and English text are present. Segments are colour-coded and labelled by detected language code (`SI` for Sinhala / `EN` for English).
-
-![Mixed Language](screenshots/mixed-language.png)
-
-*Figure 4: Mixed-language alert with colour-coded segments and per-segment language classification.*
-
----
-
-### Sinhala Text Analysis
-
-Sinhala text analysis with per-script word frequency table showing Sinhala Unicode characters preserved correctly, alongside vowel/consonant/digit character statistics and grapheme-cluster-aware tokenisation.
-
-![Sinhala Analysis](screenshots/sinhala-analysis.png)
-
-*Figure 5: Sinhala analysis — Unicode characters preserved, character class breakdown, and per-script frequency.*
-
----
-
-### Bigrams Chart
-
-Horizontal bar chart of the most frequent adjacent word pairs (bigrams), useful for identifying common collocations and fixed expressions in the analysed text.
-
-![Bigrams Chart](screenshots/bigrams-chart.png)
-
-*Figure 6: Bigrams horizontal bar chart showing top adjacent word pair frequencies.*
+1. Start the dashboard: `python3 dashboard.py`
+2. Open your browser at `http://localhost:8080`
+3. For each scenario, paste the appropriate sample text and click **Analyse**
+4. Use your OS screenshot tool (macOS: `Cmd+Shift+4`) to capture the full page
+5. Save as PNG in the `screenshots/` directory with the filename listed above
 
 ---
 
