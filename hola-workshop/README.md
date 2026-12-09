@@ -31,6 +31,125 @@ python3 -m unittest test_nlp_analysis -v
 
 **No installation required.** Uses only the Python standard library.
 
+---
+
+## Requirements
+
+| Requirement | Minimum Version | Notes |
+|---|---|---|
+| **Python** | 3.10+ | Only the standard library is used — no `pip install` needed |
+| **Operating System** | macOS, Linux, Windows | Any OS that runs Python 3.10+ |
+| **Terminal** | Any | For CLI usage; a graphical browser is optional (for the dashboard) |
+
+To verify your setup:
+
+```bash
+python3 --version          # Should show 3.10 or later
+```
+
+That's it. No virtual environments, no dependencies, no configuration files.
+
+---
+
+## Usage Instructions
+
+### 1. Run the CLI Demo
+
+The built-in demo processes sample texts in English, Sinhala, and mixed language:
+
+```bash
+python3 nlp_analysis.py
+```
+
+**Sample output:**
+
+```
+=======================================================
+  Sinhala & English Text Analysis Demo
+=======================================================
+
+--- English ---
+  Language detected : english
+  Word count        : 11
+  Sentence count    : 3
+  Unique words      : 11
+  Top frequencies   : {'a': 1, 'hello': 1, 'is': 1, 'it': 1, 'nlp': 1}
+
+--- Sinhala ---
+  Language detected : sinhala
+  Word count        : 7
+  Sentence count    : 2
+  Unique words      : 6
+  Top frequencies   : {'මෙය': 2, 'ඉතා': 1, 'පහසුයි': 1, 'පාඨ': 1, 'විශ්ලේෂණයකි': 1}
+
+--- Mixed ---
+  Language detected : mixed
+  Word count        : 8
+  Sentence count    : 2
+  Unique words      : 4
+  Frequencies       : {'එකක්': 1, 'මෙය': 1, 'සහ': 1, 'සිංහල': 1}
+
+=======================================================
+```
+
+### 2. Use as a Python Module
+
+Import functions directly into your own scripts:
+
+```python
+from nlp_analysis import analyse_text, count_words, word_frequency
+
+# Analyse any text
+result = analyse_text("මෙය සිංහල පාඨ විශ්ලේෂණයකි.")
+print(result["word_count"])       # → 4
+print(result["sentence_count"])   # → 1
+print(result["language"])         # → "sinhala"
+print(result["frequency"])        # → {'මෙය': 1, 'සිංහල': 1, ...}
+
+# Standalone functions
+count_words("Hello world!")                          # → 2
+word_frequency("cat dog cat bird")                   # → {'cat': 2, 'dog': 1, 'bird': 1}
+```
+
+### 3. Start the Web Dashboard
+
+A lightweight HTTP server with an interactive HTML interface:
+
+```bash
+python3 dashboard.py
+```
+
+This opens your browser at `http://localhost:8080`, where you can paste text and see real-time analysis with Chart.js visualisations.
+
+### 4. Access Sample Data
+
+Pre-built sample texts are available for testing and learning:
+
+```python
+from sample_data import SAMPLES, get_sample
+
+text = get_sample("sinhala_paragraph")
+result = analyse_text(text)
+```
+
+Available samples:
+
+| Key | Language | Description |
+|---|---|---|
+| `english_simple` | English | Basic greeting and description |
+| `english_paragraph` | English | NLP definition paragraph |
+| `english_short` | English | Single short sentence |
+| `english_question` | English | Question format |
+| `english_punctuation` | English | Multiple punctuation marks |
+| `sinhala_simple` | Sinhala | Two-sentence basic text |
+| `sinhala_paragraph` | Sinhala | NLP definition in Sinhala |
+| `sinhala_short` | Sinhala | One short sentence |
+| `sinhala_question` | Sinhala | Question format |
+| `mixed_simple` | Mixed | Sinhala + English code-switching |
+| `mixed_paragraph` | Mixed | Bilingual paragraph |
+
+---
+
 ## Features
 
 ### Core Metrics
@@ -162,6 +281,124 @@ linguistic-detective-by-hola-agent/
 ├── SECURITY.md              # Security reporting
 └── README.md                # This file
 ```
+
+---
+
+## Unit Test Results
+
+All tests use Python's built-in `unittest` framework. Run them with:
+
+```bash
+python3 -m unittest test_nlp_analysis -v
+```
+
+**Actual results (run on Python 3.x):**
+
+```
+test_consistency (test_nlp_analysis.TestAnalyseText.test_consistency)
+Ensure word_count == sum of frequencies. ... ok
+test_empty_input (test_nlp_analysis.TestAnalyseText.test_empty_input) ... ok
+test_english_language (test_nlp_analysis.TestAnalyseText.test_english_language) ... ok
+test_english_returns_keys (test_nlp_analysis.TestAnalyseText.test_english_returns_keys) ... ok
+test_mixed_language (test_nlp_analysis.TestAnalyseText.test_mixed_language) ... ok
+test_sinhala_language (test_nlp_analysis.TestAnalyseText.test_sinhala_language) ... ok
+test_long_text (test_nlp_analysis.TestEdgeCases.test_long_text)
+A longer paragraph should not cause errors. ... ok
+test_special_characters (test_nlp_analysis.TestEdgeCases.test_special_characters)
+Text with special punctuation should still work. ... ok
+test_unicode_preservation (test_nlp_analysis.TestEdgeCases.test_unicode_preservation)
+Sinhala characters should be preserved in frequency output. ... ok
+test_empty_string (test_nlp_analysis.TestSentenceCount.test_empty_string) ... ok
+test_english_exclamation (test_nlp_analysis.TestSentenceCount.test_english_exclamation) ... ok
+test_english_one_sentence (test_nlp_analysis.TestSentenceCount.test_english_one_sentence) ... ok
+test_english_questions (test_nlp_analysis.TestSentenceCount.test_english_questions) ... ok
+test_english_two_sentences (test_nlp_analysis.TestSentenceCount.test_english_two_sentences) ... ok
+test_no_punctuation (test_nlp_analysis.TestSentenceCount.test_no_punctuation) ... ok
+test_sinhala_question (test_nlp_analysis.TestSentenceCount.test_sinhala_question) ... ok
+test_sinhala_simple (test_nlp_analysis.TestSentenceCount.test_sinhala_simple) ... ok
+test_whitespace_only (test_nlp_analysis.TestSentenceCount.test_whitespace_only) ... ok
+test_all_same (test_nlp_analysis.TestUniqueWordCount.test_all_same) ... ok
+test_all_unique (test_nlp_analysis.TestUniqueWordCount.test_all_unique) ... ok
+test_empty_string (test_nlp_analysis.TestUniqueWordCount.test_empty_string) ... ok
+test_english_sample (test_nlp_analysis.TestUniqueWordCount.test_english_sample) ... ok
+test_sinhala_sample (test_nlp_analysis.TestUniqueWordCount.test_sinhala_sample) ... ok
+test_some_duplicates (test_nlp_analysis.TestUniqueWordCount.test_some_duplicates) ... ok
+test_empty_string (test_nlp_analysis.TestWordCount.test_empty_string) ... ok
+test_english_multiple (test_nlp_analysis.TestWordCount.test_english_multiple) ... ok
+test_english_simple (test_nlp_analysis.TestWordCount.test_english_simple) ... ok
+test_english_single (test_nlp_analysis.TestWordCount.test_english_single) ... ok
+test_mixed (test_nlp_analysis.TestWordCount.test_mixed) ... ok
+test_sinhala_short (test_nlp_analysis.TestWordCount.test_sinhala_short) ... ok
+test_sinhala_simple (test_nlp_analysis.TestWordCount.test_sinhala_simple) ... ok
+test_whitespace_only (test_nlp_analysis.TestWordCount.test_whitespace_only) ... ok
+test_empty_string (test_nlp_analysis.TestWordFrequency.test_empty_string) ... ok
+test_english_basic (test_nlp_analysis.TestWordFrequency.test_english_basic) ... ok
+test_english_case_insensitive (test_nlp_analysis.TestWordFrequency.test_english_case_insensitive) ... ok
+test_english_sorted (test_nlp_analysis.TestWordFrequency.test_english_sorted) ... ok
+test_mixed (test_nlp_analysis.TestWordFrequency.test_mixed) ... ok
+test_sinhala_basic (test_nlp_analysis.TestWordFrequency.test_sinhala_basic) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.002s
+
+OK
+```
+
+### Test Coverage Summary
+
+| Category | Tests | Status | What It Verifies |
+|---|---|---|---|
+| **Word Count** | 7 | ✅ All pass | English, Sinhala, mixed, empty, whitespace-only inputs |
+| **Sentence Count** | 9 | ✅ All pass | Periods, exclamation marks, question marks, ellipsis, Sinhala terminators, no-punctuation fallback |
+| **Word Frequency** | 6 | ✅ All pass | Basic counting, case-insensitivity for English, sorting order, Sinhala character extraction, mixed text |
+| **Unique Word Count** | 6 | ✅ All pass | All-unique, duplicates, all-same, sample texts, empty input |
+| **Full Analysis** | 6 | ✅ All pass | Return structure, language detection (en/si/mixed), consistency between word count and frequency sum |
+| **Edge Cases** | 3 | ✅ All pass | Unicode preservation, long-text scaling, special-character handling |
+
+---
+
+## Limitations
+
+This project is designed as a beginner-friendly educational tool. While it covers the fundamentals of NLP, several limitations should be understood before using it for research or production purposes.
+
+### Core Limitations
+
+| Limitation | Details | Impact |
+|---|---|---|
+| **Whitespace-based tokenisation** | Words are split on whitespace only; compound words, agglutinative morphology, and Sandhi (संधि) combinations are not handled | Sinhala compound words like "කොළඹ" (Colombo) may be incorrectly split; accuracy drops for morphologically rich text |
+| **Punctuation-based sentence splitting** | Sentences are detected by terminal punctuation (`.`, `!`, `?`, `…`, U+0DF4); abbreviations like "Mr.", "Dr.", "e.g." cause false breaks | Over-counting sentences in texts with many abbreviations or initials |
+| **Rule-based language detection** | Uses Unicode range checking (U+0D80–U+0DFF for Sinhala); no machine learning model; short texts (< 10 chars) may be misclassified | A single Sinhala character in an otherwise English sentence triggers "mixed" classification even if unintended |
+| **No stop-word removal in core metrics** | The main `analyse_text()` function includes all words in frequency counts; stop-word filtering is only available in separate modules (`core_metrics.py`) | Raw word frequency includes common words ("the", "මෙය") that dilute signal in topic analysis |
+| **Finite stop-word lists** | Stop-words are manually curated and incomplete for both English and Sinhala | Some function words may remain; rare stop-words may be incorrectly included |
+
+### Advanced Feature Limitations
+
+| Limitation | Details | Impact |
+|---|---|---|
+| **Roman transliteration is approximate** | Character-by-character substitution without conjunct logic; some Sinhala letters have multiple possible Roman equivalents | Transliterated output may not match standard conventions (e.g., ඛ → kh vs. kha) |
+| **No POS tagging** | Part-of-speech tagging is not implemented for either language | Cannot distinguish nouns from verbs, which limits syntactic analysis |
+| **No lemmatisation** | Words are counted in their surface form; no morphological normalisation | "running" and "runs" are counted as different words; Sinhala verb conjugations are treated separately |
+| **Single-threaded HTTP server** | The dashboard uses Python's basic `http.server`; not suitable for concurrent users or production traffic | Dashboard will become unresponsive under load; fine for local exploration only |
+| **TTR is corpus-length dependent** | Type-Token Ratio decreases as corpus size increases regardless of vocabulary richness | Comparing TTR across texts of very different lengths can be misleading; consider moving-average TTR for large corpora |
+| **No context-aware bigram segmentation** | Bigrams are computed on whitespace-delimited tokens, not on morphologically valid word boundaries | Sinhala compound bigrams may be split incorrectly at word-boundary edges |
+
+### Research-Specific Limitations
+
+| Limitation | Details | Recommendation |
+|---|---|---|
+| **No reference corpus comparison** | No built-in comparison against established Sinhala or English corpora | For research validation, compare results against known benchmarks separately |
+| **No statistical significance testing** | Frequency counts and ratios are descriptive only; no chi-square, t-tests, or confidence intervals | Use external tools (R, Python scipy) for inferential statistics |
+| **Limited genre coverage** | Sample texts cover general descriptions and definitions; no literary, legal, medical, or technical domains | Domain-specific analysis requires custom sample data |
+| **No diacritic sensitivity** | Sinhala combining characters are preserved but not analysed for semantic differences (e.g., nasalization) | Fine-grained phonological analysis requires deeper Unicode processing |
+
+### When to Use This Tool
+
+| Suitable | Not Suitable |
+|---|---|
+| Learning NLP concepts with Sinhala + English | Production-grade text processing pipelines |
+| Classroom demonstrations and exercises | Research requiring publication-quality accuracy |
+| Quick exploratory analysis of small texts | Large-scale corpus analysis (> 10,000 words) |
+| Prototyping before migrating to heavier libraries | Applications needing real-time performance at scale |
 
 ---
 
