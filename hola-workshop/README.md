@@ -9,51 +9,9 @@
 A **beginner-friendly** Python application for Natural Language Processing (NLP) on Sinhala and English text. Detect patterns, count words, analyse frequencies, and explore lexical diversity — all with zero external dependencies.
 
 <div align="center">
-  <img src="screenshots/dashboard-home.png" alt="Dashboard home" width="600">
-  <br><em>Sinhala & English NLP Dashboard</em>
+  <img src="screenshots/dashboard-home.png" alt="Linguistic Detective Dashboard" width="650">
+  <br><em>Sinhala & English NLP Dashboard — live analysis with Chart.js visualisations</em>
 </div>
-
----
-
-## Features
-
-### Core Metrics
-
-| Feature | Description |
-|---|---|
-| **Word Count** | Grapheme-aware tokenisation that correctly handles Sinhala combining characters and ZWJ sequences |
-| **Sentence Count** | Detects sentences by punctuation marks (`.`, `!`, `?`, `…`) plus Sinhala-specific terminators |
-| **Word Frequency** | Sorted dictionary of word → count; English is lowercased, Sinhala preserves original form |
-| **Unique Word Count** | Number of distinct words after stop-word filtering |
-| **Top Words** | Returns the *n* most frequent words as `(word, count)` tuples |
-
-### Advanced Metrics
-
-| Feature | Description |
-|---|---|
-| **Type-Token Ratio (TTR)** | Measures lexical diversity: unique words ÷ total words |
-| **Hapax Legomena Ratio** | Proportion of words that appear exactly once |
-| **Word Length Statistics** | Average, median, min, max character length per word |
-| **Bigrams & Trigrams** | Adjacent word pairs and triplets as frequency counters |
-| **Sinhala Character Stats** | Breakdown into vowels, consonants, digits, and other characters |
-
-### Language Detection
-
-| Feature | Description |
-|---|---|
-| **Script Detection** | Identifies Unicode script per character (Sinhala, Latin, Devanagari, Tamil, etc.) |
-| **Language Classification** | Classifies text as `"si"` (Sinhala), `"en"` (English), or `"unknown"` |
-| **Mixed-Language Detection** | Splits text into contiguous language segments |
-| **Per-Script Word Frequency** | Separate word-frequency counts for Sinhala and English within mixed text |
-
-### Unicode Processing
-
-| Feature | Description |
-|---|---|
-| **Unicode Normalization** | Converts text to NFC or NFD form — critical for Sinhala inputs |
-| **Grapheme-Aware Tokenisation** | Keeps combining characters and ZWJ sequences attached to base consonant |
-| **Character Distribution** | Detailed breakdown: alphabetic, digits, punctuation, whitespace, combining marks |
-| **Roman Transliteration** | Approximate Sinhala → ASCII mapping (e.g., ක → k, ඛ → kh) |
 
 ---
 
@@ -70,20 +28,64 @@ python3 dashboard.py
 python3 -m unittest test_nlp_analysis -v
 ```
 
-No installation required — uses only the Python standard library.
+**No installation required.** Uses only the Python standard library.
+
+## Features
+
+### Core Metrics
+
+| Feature | Description |
+|---|---|
+| 📊 **Word Count** | Grapheme-aware tokenisation that correctly handles Sinhala combining characters and ZWJ sequences |
+| 📝 **Sentence Count** | Detects sentences by punctuation marks (`.`, `!`, `?`, `…`) plus Sinhala-specific terminators |
+| 🔢 **Word Frequency** | Sorted dictionary of word → count; English is lowercased, Sinhala preserves original form |
+| ✨ **Unique Word Count** | Number of distinct words after stop-word filtering |
+| 🏆 **Top Words** | Returns the *n* most frequent words as `(word, count)` tuples |
+
+### Advanced Metrics
+
+| Feature | Description |
+|---|---|
+| 📈 **Type-Token Ratio (TTR)** | Measures lexical diversity: unique words ÷ total words. Ranges from 0 (repetition) to 1 (diversity) |
+| 🦄 **Hapax Legomena Ratio** | Proportion of words that appear exactly once — identifies rare vocabulary |
+| 📏 **Word Length Statistics** | Average, median, min, max character length per word plus full distribution |
+| 🔗 **Bigrams & Trigrams** | Adjacent word pairs and triplets as frequency counters |
+| 🔤 **Sinhala Character Stats** | Breakdown into vowels, consonants, digits, and other characters |
+
+### Language Detection
+
+| Feature | Description |
+|---|---|
+| 🕵️ **Script Detection** | Identifies Unicode script per character (Sinhala, Latin, Devanagari, Tamil, etc.) |
+| 🌐 **Language Classification** | Classifies text as `"si"` (Sinhala), `"en"` (English), or `"unknown"` |
+| 🔄 **Mixed-Language Detection** | Splits text into contiguous language segments |
+| 📊 **Per-Script Word Frequency** | Separate word-frequency counts for Sinhala and English within mixed text |
+
+### Unicode Processing
+
+| Feature | Description |
+|---|---|
+| 🔧 **Unicode Normalization** | Converts text to NFC or NFD form — critical for Sinhala inputs |
+| 🧩 **Grapheme-Aware Tokenisation** | Keeps combining characters and ZWJ sequences attached to base consonant |
+| 📋 **Character Distribution** | Detailed breakdown: alphabetic, digits, punctuation, whitespace, combining marks |
+| 🇱🇰 **Roman Transliteration** | Approximate Sinhala → ASCII mapping (e.g., ක → k, ඛ → kh) |
 
 ---
 
 ## Screenshots
 
+<div align="center">
+
 | Feature | Preview |
 |---|---|
-| **Dashboard Home** | ![Dashboard Home](screenshots/dashboard-home.png) |
+| **Dashboard Home** | ![Dashboard](screenshots/dashboard-home.png) |
 | **Analysis Results** | ![Results](screenshots/analysis-results.png) |
 | **English Analysis** | ![English](screenshots/english-analysis.png) |
 | **Mixed Language** | ![Mixed](screenshots/mixed-language.png) |
 | **Sinhala Analysis** | ![Sinhala](screenshots/sinhala-analysis.png) |
 | **Bigrams Chart** | ![Bigrams](screenshots/bigrams-chart.png) |
+
+</div>
 
 ---
 
@@ -108,6 +110,17 @@ from core_metrics import word_frequency
 text = "The cat sat on the mat"
 freq = word_frequency(text, include_stop_words=False)
 # {'cat': 1, 'sat': 1, 'mat': 1}  — "the", "on" removed
+```
+
+### Advanced metrics
+
+```python
+from advanced_metrics import analyse_as_dict
+
+result = analyse_as_dict("Natural language processing helps computers understand human language.")
+print(result["lexical_diversity_ttr"])    # e.g. 0.85
+print(result["hapax_legomena_ratio"])     # e.g. 0.71
+print(result["bigrams"].most_common(3))   # top 3 bigram pairs
 ```
 
 ### Mixed-language report
@@ -155,17 +168,20 @@ linguistic-detective-by-hola-agent/
 
 This project implements several foundational NLP concepts adapted for Sinhala:
 
-### Grapheme Clusters
+### 1. Grapheme Clusters
 A grapheme cluster is what a user perceives as a single character. In Sinhala, a consonant + virama + another consonant forms one visual unit. Standard string splitting breaks these apart; this project uses a state machine to keep them together.
 
-### Unicode Normalization
+### 2. Unicode Normalization
 Sinhala text can arrive in composed (NFC) or decomposed (NFD) form. The tool normalises to NFC before analysis to ensure consistent results.
 
-### Type-Token Ratio (TTR)
-TTR = unique words / total words. A TTR of 1.0 means every word is used exactly once (highly diverse). A TTR near 0 means heavy repetition.
+### 3. Type-Token Ratio (TTR)
+**TTR = unique words / total words.** A TTR of 1.0 means every word is used exactly once (highly diverse). A TTR near 0 means heavy repetition. This is a standard measure of lexical richness.
 
-### Code-Switching Detection
-In bilingual communities, speakers often alternate between languages mid-sentence. The tool detects these boundaries by analysing the script of each whitespace-delimited token.
+### 4. Hapax Legomena
+Words appearing exactly once are called *hapax legomena*. Their proportion indicates how much of the text consists of rare or one-off vocabulary — useful for stylistic analysis.
+
+### 5. Code-Switching Detection
+In bilingual communities, speakers often alternate between languages mid-sentence. The tool detects these boundaries by analysing the script of each whitespace-delimited token and grouping contiguous same-script segments.
 
 ---
 
@@ -224,6 +240,8 @@ MIT — feel free to use, modify, and share. See [LICENSE](LICENSE) for details.
 
 <div align="center">
 
-**Author:** [Chathuri Alwis](https://github.com/chathurisandeepanialwis) · **Agent:** Hola Coder v1.36.0 · **Model:** hola-code-fast
+**Linguistic Detective** by [Chathuri Alwis](https://github.com/chathurisandeepanialwis) · Built with ❤️ using **Hola Coder v1.36.0** (model: `hola-code-fast`)
+
+[Report an Issue](https://github.com/chathurisandeepanialwis/linguistic-detective-by-hola-agent/issues) · [Contribute](CONTRIBUTING.md) · [Security Policy](SECURITY.md)
 
 </div>
