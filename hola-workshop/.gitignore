@@ -49,60 +49,54 @@ node_modules/
 npm-debug.log*
 yarn-error.log*
 
-# Config / dotfiles (keep .gitignore itself)
-.aws/
-.cache/
-.cocoapods/
-.config/
-.continuum/
-.copilot/
-.cups/
-.dart/
-.dartServer/
-.docker/
-.emulator_console_auth_token
-.flutter
-.gem/
-.gradle/
-.hola/
-.idlerc/
-.ipynb_checkpoints/
-.ipython/
-.jupyter/
-.lesshst
-.local/
-.m2/
-.matplotlib/
-.node_repl_history
-.npm/
-.ollama/
-.spss/
-.sqlanywhere16/
-.streamlit/
-.studio/
-.swiftpm/
-.tcshrc
-.thumbnails/
-.viminfo
-.xonshrc
-.zprofile
-.zprofile.pysave
-.zsh_history
-.zsh_sessions
-.gitconfig
-.bash_profile
-.bashrc
-.zshrc
-.gemrc
-.condarc
-.android/
-.arduinoIDE/
+# Credentials & API keys
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_dsa*
+*.pub
 
-# Output files
+# Cloud / cloud provider credentials
+.aws/credentials
+.aws/config
+.gcloud/
+.boto
+!/.aws/config  # allow config file, block credentials
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.sqlitedb
+
+# Hola session & agent files
+.hola/sessions/
+.hola/history/
+.hola/cache/
+.hola-tmp/
+
+# Private data & secrets
+secrets/
+.secret*
+*.secret
+passwords.txt
+credentials.json
+service-account*.json
+token*.txt
+*.keystore
+
+# Output files (generated)
 *.json
 *.csv
 *.log
 *.zip
+*.tar.gz
+*.tar.bz2
 
 # Large directories to ignore
 Applications/
