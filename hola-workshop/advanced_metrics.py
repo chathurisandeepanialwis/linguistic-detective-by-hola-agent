@@ -26,16 +26,21 @@ def lexical_diversity(text, include_stop_words=False):
     """
     text = normalize_unicode(text, "NFC")
     tokens = tokenize_grapheme_aware(text)
-    freq = word_frequency(text, include_stop_words=include_stop_words)
 
-    if not include_stop_words:
+    if include_stop_words:
+        # No filtering: count all tokens
+        freq = Counter(t.lower() if detect_language(text) != "si" else t for t in tokens)
+        total = len(tokens)
+    else:
+        # Filter stop words first, then compute TTR on filtered set only
         lang = detect_language(text)
         if lang == "si":
-            tokens = [t for t in tokens if t not in STOP_WORDS_SI]
+            filtered = [t for t in tokens if t not in STOP_WORDS_SI]
         else:
-            tokens = [t for t in tokens if t not in STOP_WORDS_EN]
+            filtered = [t for t in tokens if t.lower() not in STOP_WORDS_EN]
+        freq = Counter(t.lower() for t in filtered)
+        total = len(filtered)
 
-    total = len(tokens)
     if total == 0:
         return 0.0
     return len(freq) / total
