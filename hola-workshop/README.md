@@ -876,6 +876,37 @@ Every design choice in this project reflects a deliberate trade-off between corr
 - **Linguistic validation** — Verified Unicode handling, stop-word lists, and Sinhala character extraction against known reference texts
 - **Critical review** — Identified misclassifications, requested corrections, refined stop-word lists, and approved final documentation
 
+### Lessons Learned from Agentic AI and Human–AI Collaborative Development
+
+This project was developed through an iterative human–AI collaborative workflow at the ICAC 2026 CloudGPU Workshop. The process yielded several lessons about how agentic AI tools work best in practice:
+
+| Lesson | Evidence from This Project | Implication |
+|---|---|---|
+| **Human domain expertise is irreplaceable** | Without Chathuri's knowledge of Sinhala Unicode ranges (U+0D80–U+0DFF), combining characters, and U+0DF4 full-stop, Hola Coder could not have produced linguistically correct code | AI agents excel at implementation but cannot invent domain knowledge; the human must define *what* is correct |
+| **Clear constraints prevent wasted effort** | Specifying "stdlib-only, no pip install" early saved hours of dependency management and cross-platform compatibility issues | Vague requirements produce fragile solutions; explicit constraints focus the agent on the right problem space |
+| **Iterative review catches subtle bugs faster than bulk review** | Each round of review caught specific misclassifications (e.g., mixed-language text classified as pure Sinhala); fixing one bug often revealed related edge cases | Reviewing incrementally after each implementation cycle produces higher quality than reviewing everything at the end |
+| **Tests should mirror real-world usage, not just happy paths** | `test_cross_impl.py` compares Python vs. JavaScript implementations across 24 sample texts — this caught drift that unit tests alone missed | Cross-implementation consistency testing is essential when logic exists in multiple languages/platforms |
+| **Documentation evolves alongside code, not after it** | README grew from a few lines to 900+ lines through continuous refinement; each commit added or corrected documentation | Documentation written only at the end tends to be incomplete or inaccurate; living documentation stays aligned with code |
+| **The AI agent makes different kinds of mistakes than humans do** | Hola Coder introduced broken imports, incorrect regex patterns, and missing re-exports; Chathuri identified linguistic misclassifications and stop-word errors | Humans catch semantic/domain errors; agents catch structural/syntactic errors — complementary error profiles |
+| **Refactoring is cheaper when tests pass** | Switching from server-side dashboard to static GitHub Pages deployment (`3fd541f`) was safe because 149 unit tests verified core logic was unaffected | A robust test suite enables bold architectural changes without fear of regression |
+| **Prompt specificity matters more than prompt length** | Asking for "word count, sentence count, word frequency, unique word count, Sinhala + English support, zero external dependencies" in one sentence was more effective than verbose explanations | Concise, enumerated requirements outperform narrative descriptions for agentic AI |
+| **Version control hygiene reduces cognitive load** | Clean commit messages with conventional prefixes (`feat:`, `docs:`, `chore:`) made it easy to trace what changed and why across 37 commits | Well-structured git history serves as a narrative of the project's evolution; messy history obscures it |
+| **The dashboard taught us about accessibility** | Moving from a Python HTTP server to a static HTML/JS page meant anyone could use the tool without installing Python — this shifted the project from "research prototype" to "usable product" | Deployment considerations should inform architecture decisions early, not be treated as an afterthought |
+
+### Key Insights About Agentic AI Tools
+
+These observations generalise beyond this project to any human–AI collaborative software development:
+
+1. **AI agents are force multipliers, not replacements.** Hola Coder did not replace Chathuri's role; it amplified her domain expertise by handling repetitive implementation tasks (writing 8 modules, 149 tests, extensive documentation) while she focused on correctness, linguistic accuracy, and user experience.
+
+2. **The collaboration loop has four phases: specify → implement → review → refine.** Each loop typically took 1–3 rounds. The first round usually produced working but imperfect code; the second round fixed bugs; the third round polished edge cases. Subsequent loops moved to new features rather than revisiting old ones.
+
+3. **Error correction drives improvement.** Every bug found during review — whether a broken import, a misclassified language, or a division-by-zero — became a targeted fix plus a corresponding test case. The bug-fix cycle is where quality accumulates.
+
+4. **Context switching between roles is costly.** When Chathuri switched from reviewer to approver to contributor, there was overhead in regaining context. Similarly, Hola Coder had to re-read files and re-establish understanding after each round. Minimising context switches (through clear commit messages, structured documentation, and incremental changes) improves efficiency.
+
+5. **The output quality reflects the input quality.** Ambiguous requirements produced ambiguous code; precise specifications produced precise implementations. The single most important factor in successful AI-assisted development is the clarity of the human's instructions.
+
 ### Why This Approach Matters
 
 Without human direction — the conceptual framing, linguistic expertise, and critical review — the AI agent would have produced code without the cultural and linguistic grounding necessary for meaningful Sinhala NLP. Conversely, without AI implementation capability, the human researcher would have needed to write all 8 modules, 38 tests, and extensive documentation manually.
