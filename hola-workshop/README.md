@@ -467,24 +467,253 @@ This project is designed as a beginner-friendly educational tool. While it cover
 
 ---
 
-## Linguistic Concepts
+## NLP & Computational Linguistics Concepts
 
-This project implements several foundational NLP concepts adapted for Sinhala:
+This project implements foundational Natural Language Processing (NLP) and computational linguistics concepts, adapted for both English and Sinhala using only the Python standard library. Each concept is explained below with its linguistic motivation and implementation approach.
 
-### 1. Grapheme Clusters
-A grapheme cluster is what a user perceives as a single character. In Sinhala, a consonant + virama + another consonant forms one visual unit. Standard string splitting breaks these apart; this project uses a state machine to keep them together.
+### 1. Tokenisation
 
-### 2. Unicode Normalization
-Sinhala text can arrive in composed (NFC) or decomposed (NFD) form. The tool normalises to NFC before analysis to ensure consistent results.
+Tokenisation is the process of breaking text into meaningful units called tokens (usually words). This project supports two approaches:
 
-### 3. Type-Token Ratio (TTR)
-**TTR = unique words / total words.** A TTR of 1.0 means every word is used exactly once (highly diverse). A TTR near 0 means heavy repetition. This is a standard measure of lexical richness.
+- **Whitespace-based tokenisation** (`nlp_analysis.py`) — The simplest method: split on spaces and punctuation. Works well for English but may incorrectly split Sinhala compound words. Used as the pedagogically clear starting point for beginners.
+- **Grapheme-aware tokenisation** (`unicode_processing.py`, `core_metrics.py`) — A more sophisticated approach that keeps combining characters and Zero Width Joiner (ZWJ) sequences attached to their base consonants. Uses a state machine to build grapheme clusters, which represent what a human perceives as a single character. Critical for Sinhala where a consonant + virama + another consonant (e.g., ක්‍ර → "kra") forms one visual unit.
 
-### 4. Hapax Legomena
-Words appearing exactly once are called *hapax legomena*. Their proportion indicates how much of the text consists of rare or one-off vocabulary — useful for stylistic analysis.
+**Why it matters:** Poor tokenisation cascades into errors in every downstream task — frequency counting, bigram extraction, language detection, and lexical diversity metrics all depend on correct word boundaries.
 
-### 5. Code-Switching Detection
-In bilingual communities, speakers often alternate between languages mid-sentence. The tool detects these boundaries by analysing the script of each whitespace-delimited token and grouping contiguous same-script segments.
+### 2. Unicode Normalisation
+
+Unicode text can be represented in multiple equivalent forms. The two most common are:
+
+- **NFC (Normalization Form C)** — Characters are composed into single code points where possible (e.g., `é` as one character U+00E9)
+- **NFD (Normalization Form D)** — Characters are decomposed into base character + combining marks (e.g., `é` as `e` + U+0301 combining acute accent)
+
+The tool converts all input to NFC before analysis to ensure consistent results regardless of how the text was originally entered.
+
+```python
+from unicode_processing import normalize_unicode
+
+text = "මෙය සිංහල පාඨයකි."  # May arrive in NFD form
+normalized = normalize_unicode(text, "NFC")  # Consistent NFC form
+```
+
+**Why it matters:** Without normalisation, the same visible text could produce different analysis results depending on how it was typed or copied. Sinhala is particularly sensitive because combining characters (virama, vowel signs) can appear in either composed or decomposed form.
+
+### 3. Script Detection & Language Classification
+
+Script detection identifies which writing system a character belongs to by checking its Unicode code point range. The tool maps characters to scripts using predefined Unicode block ranges:
+
+| Script | Unicode Range |
+|---|---|
+| Latin (English) | U+0041–U+005A, U+0061–U+007A, U+00C0–U+024F |
+| Sinhala | U+0D80–U+0DFF |
+| Devanagari | U+0900–U+097F |
+| Tamil | U+0B80–U+0BFF |
+| Arabic | U+0600–U+06FF, U+0750–U+077F, U+08A0–U+08FF |
+| Greek | U+0370–U+03FF |
+| Cyrillic | U+0400–U+04FF |
+| Chinese | U+4E00–U+9FFF |
+| Japanese Hiragana | U+3040–U+309F |
+| Japanese Katakana | U+30A0–U+30FF |
+
+Language classification counts characters per script and applies a threshold: if >50% of alphabetic characters belong to one script, the text is classified as that language. Otherwise, it is labelled `"mixed"`.
+
+**Why it matters:** Different languages require different processing strategies — English needs case folding, Sinhala needs grapheme-aware handling, and mixed text needs per-script analysis.
+
+### 4. Word Frequency Analysis
+
+Word frequency counts how often each word appears in a text. The tool handles language-specific requirements:
+
+- **English**: Words are lowercased for case-insensitive counting (`"Hello"` and `"hello"` count as the same word)
+- **Sinhala**: Original form is preserved since Sinhala has no case distinction
+- **Stop-word filtering**: Common function words ("the", "is", "සහ") are excluded from frequency counts when requested, revealing the content-bearing vocabulary
+
+```python
+from core_metrics import word_frequency
+
+# With stop words
+word_frequency("the cat sat on the mat")
+# → {'the': 2, 'cat': 1, 'sat': 1, 'on': 1, 'mat': 1}
+
+# Without stop words
+word_frequency("the cat sat on the mat", include_stop_words=False)
+# → {'cat': 1, 'sat': 1, 'mat': 1}
+```
+
+**Why it matters:** Frequency analysis is the foundation of many NLP tasks — keyword extraction, topic modelling, language identification, and stylometry all start with word counts.
+
+### 5. Lexical Diversity — Type-Token Ratio (TTR)
+
+**TTR = number of unique words (types) ÷ total number of words (tokens).**
+
+A TTR of 1.0 means every word is used exactly once (maximum diversity). A TTR near 0 means heavy repetition. TTR is a standard measure of lexical richness and vocabulary breadth.
+
+```python
+from advanced_metrics import lexical_diversity
+
+lexical_diversity("The cat sat on the mat")           # → ~0.67
+lexical_diversity("Cat sat mat dog bird fish tree")   # → ~0.86
+```
+
+**Limitation:** TTR decreases as corpus size increases regardless of vocabulary richness. For comparing texts of very different lengths, consider moving-average TTR or other length-normalised measures.
+
+### 6. Hapax Legomena Ratio
+
+*Hapax legomena* (Greek: "said once") are words that appear exactly once in a text. The hapax legomena ratio is the proportion of such words among all words.
+
+A high hapax ratio indicates rich, varied vocabulary with many rare or one-off words. A low ratio suggests repetitive or formulaic language. This metric is widely used in stylistic analysis, authorship attribution, and bibliometrics.
+
+```python
+from advanced_metrics import hapax_legomena_ratio
+
+hapax_legomena_ratio("cat dog cat bird fish dog cat")  # → ~0.43
+```
+
+**Why it matters:** The relationship between hapax legomena and total vocabulary size follows Zipf's law in natural language corpora. Deviations from expected patterns can signal unusual writing styles, translation artifacts, or domain-specific terminology.
+
+### 7. Sentence Segmentation
+
+Sentence segmentation (or sentence boundary disambiguation) identifies where one sentence ends and the next begins. The tool uses punctuation-based heuristics:
+
+- **Latin terminators**: `.`, `!`, `?`, `…` (U+2026)
+- **Sinhala terminators**: U+0DF4 (purna virama / full stop)
+- **Fallback**: If text has no terminal punctuation but is non-empty, it counts as one sentence
+
+**Limitation:** Abbreviations like "Mr.", "Dr.", "e.g." cause false breaks. Production systems use machine learning models trained on sentence boundary annotations to handle these cases.
+
+### 8. Bigrams and Trigrams
+
+Bigrams are adjacent word pairs; trigrams are three-word sequences. These n-grams capture local context and collocations — words that tend to appear together.
+
+```python
+from advanced_metrics import bigrams, trigrams
+
+bigrams("natural language processing is interesting")
+# → {('natural', 'language'): 1, ('language', 'processing'): 1, ...}
+
+trigrams("natural language processing is interesting")
+# → {('natural', 'language', 'processing'): 1, ...}
+```
+
+**Why it matters:** Bigrams reveal fixed expressions ("natural language"), collocations ("strong tea"), and syntactic patterns. They are used in spam detection, autocorrect, machine translation, and search ranking. Stop words are NOT filtered in n-gram computation so that phrases like "natural language" are preserved.
+
+### 9. Morphological Analysis — Word Length Statistics
+
+Word length distributions provide insights into a language's morphological complexity. Longer average word lengths typically indicate agglutinative or polysynthetic languages; shorter lengths suggest isolating languages.
+
+The tool computes:
+- **Average length** — Mean character count per word
+- **Median length** — Middle value of the distribution
+- **Min / Max** — Shortest and longest words
+- **Length distribution** — Histogram of word lengths
+
+```python
+from advanced_metrics import word_length_stats
+
+stats = word_length_stats("Natural language processing helps computers understand human language.")
+# → {"average_length": 5.6, "median_length": 5, "min_length": 1, "max_length": 11, ...}
+```
+
+### 10. Mixed-Language Detection (Code-Switching)
+
+Code-switching occurs when bilingual speakers alternate between languages within a single conversation or even a single sentence. The tool detects code-switching by:
+
+1. Splitting text into whitespace-delimited tokens
+2. Classifying each token's dominant script
+3. Grouping contiguous same-script tokens into segments
+4. Reporting segment boundaries and per-script word frequencies
+
+```python
+from language_detection import mixed_language_report
+
+report = mixed_language_report("මම කොළඹ යනවා I am going to Colombo.")
+# → {"has_mixed_language": True, "segments": [...], "mixing_ratio": 0.5}
+```
+
+**Why it matters:** Code-switching is a natural feature of multilingual communication, not a deficiency. Analyzing it reveals patterns in bilingual identity, domain-specific borrowing, and sociolinguistic behaviour.
+
+### 11. Roman Transliteration
+
+The tool provides approximate Sinhala-to-Roman transliteration using character-by-character substitution based on the ISO 15919 / ALA-LC conventions:
+
+| Sinhala | Roman | Sinhala | Roman |
+|---|---|---|---|
+| අ | a | ක | k |
+| ආ | ā | ඛ | kh |
+| ග | g | ඝ | gh |
+| ත | t | ථ | th |
+| ශ | ś | ස | s |
+
+Combining marks (virama, vowel signs) are stripped from the output for readability.
+
+**Limitation:** Character-by-character substitution does not handle conjunct logic perfectly. Some Sinhala letters have multiple possible Roman equivalents depending on context.
+
+### 12. Character-Level Properties
+
+Beyond words and sentences, the tool analyses individual characters:
+
+- **Unicode category** — Alphabetic (Lu/Ll/Lt), digits (Nd), punctuation (Pc/Pd/Ps/Pe/Pi/Pf/Po), whitespace (Zs/Zl/Zp), combining marks (Mn/Mc/Me)
+- **Zero-width characters** — ZWJ (U+200D), ZWNJ (U+200C), BOM (U+FEFF), ZWS (U+200B)
+- **Script distribution** — Count of characters per detected script
+- **Sinhala sub-classification** — Vowels (U+0D85–U+0D96), consonants (U+0D9A–U+0DEF), digits (U+0DE6–U+0DE9), other (virama, punctuation, etc.)
+
+```python
+from unicode_processing import character_distribution, sinhala_char_stats
+
+character_distribution("මෙය සිංහල.")
+# → {"alphabetic": 6, "digits": 0, "punctuation": 1, "scripts": {"Sinhala": 6}}
+
+sinhala_char_stats("මෙය සිංහල.")
+# → {"vowels": 3, "consonants": 3, "vowel_ratio": 0.5, "consonant_ratio": 0.5}
+```
+
+### 13. Stop-Words and Function Word Filtering
+
+Stop-words are high-frequency function words (articles, prepositions, conjunctions, pronouns) that carry little semantic content. Removing them reveals the content-bearing vocabulary.
+
+The tool includes curated stop-word lists for both languages:
+
+| English stop-words | Sinhala stop-words |
+|---|---|
+| a, an, the, and, or, but | හැම, එක, විට, සහ, නම්, ද |
+| in, on, at, to, for, of | ඉ, උ, ඊ, ඔ, ආ, ඇ |
+| is, are, was, were, be | පණ, ග, ත්, වා, යි, හ |
+| i, me, my, we, you, they | මෙන්ම, පමණක්, සඳහා, අධික |
+
+**Limitation:** Stop-word lists are finite and manually curated. No list can be exhaustive for any language, and some "stop-words" may carry important meaning in specific contexts.
+
+### 14. Case Folding
+
+Case folding converts all characters to lowercase for case-insensitive comparison. This is essential for English where "The", "the", and "THE" represent the same word. Sinhala has no case distinction, so case folding is skipped for Sinhala text.
+
+```python
+# English: case-insensitive
+word_frequency("The the THE cat Cat")  # → {'the': 3, 'cat': 2}
+
+# Sinhala: original form preserved
+word_frequency("මෙය මෙය")  # → {'මෙය': 2}
+```
+
+### Summary of Implemented Concepts
+
+| Concept | Module | Complexity |
+|---|---|---|
+| Whitespace tokenisation | `nlp_analysis.py` | Beginner |
+| Grapheme-aware tokenisation | `unicode_processing.py` | Intermediate |
+| Unicode normalisation (NFC/NFD) | `unicode_processing.py` | Intermediate |
+| Script detection & language classification | `language_detection.py` | Intermediate |
+| Word frequency analysis | `core_metrics.py`, `nlp_analysis.py` | Beginner |
+| Stop-word filtering | `core_metrics.py` | Beginner |
+| Case folding | `core_metrics.py` | Beginner |
+| Sentence segmentation | `core_metrics.py` | Beginner |
+| Type-Token Ratio (TTR) | `advanced_metrics.py` | Intermediate |
+| Hapax legomena ratio | `advanced_metrics.py` | Intermediate |
+| Word length statistics | `advanced_metrics.py` | Beginner |
+| Bigrams & trigrams (n-grams) | `advanced_metrics.py` | Intermediate |
+| Mixed-language detection (code-switching) | `language_detection.py` | Advanced |
+| Per-script word frequency | `language_detection.py` | Intermediate |
+| Roman transliteration | `unicode_processing.py` | Intermediate |
+| Character-level properties | `unicode_processing.py` | Advanced |
+| Sinhala sub-classification (vowels/consonants) | `advanced_metrics.py` | Advanced |
 
 ---
 

@@ -201,6 +201,10 @@ git push origin feature/my-feature
 
 For the full development process narrative, see the [README](README.md) section **"Development Process — Built with Hola Coder"**, which details the iterative workflow, division of labour, key technical contributions, and why this approach matters.
 
+## NLP & Computational Linguistics Concepts
+
+The [README](README.md) section **"NLP & Computational Linguistics Concepts"** provides comprehensive documentation of all 14 implemented concepts: tokenisation (whitespace + grapheme-aware), Unicode normalisation, script detection, word frequency analysis, TTR, hapax legomena ratio, sentence segmentation, bigrams/trigrams, morphological analysis (word length stats), code-switching detection, Roman transliteration, character-level properties, stop-word filtering, and case folding. Each concept includes linguistic motivation, implementation details, code examples, and limitations.
+
 ---
 
 ## Technical Decisions
