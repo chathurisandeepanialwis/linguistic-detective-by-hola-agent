@@ -3,7 +3,8 @@
 A **beginner-friendly** Python application for Natural Language Processing (NLP) on Sinhala and English text. Detect patterns, count words, analyse frequencies, and explore lexical diversity — all with zero external dependencies.
 
 **Author:** Chathuri Alwis  
-**Development agent:** Hola Coder by CloudGPU
+**Development agent:** Hola Coder v1.36.0 by CloudGPU  
+**Model used:** hola-code-fast
 
 ---
 
@@ -273,7 +274,7 @@ This project was developed at the **ICAC 2026 CloudGPU Workshop** as part of the
 To push to GitHub:
 
 ```bash
-git remote set-url origin https://github.com/chathurisandeepanialwis/hola-linguistic-detective.git
+git remote set-url origin https://github.com/chathurisandeepanialwis/linguistic-detective-by-hola-agent.git
 git branch -M main
 git push -u origin main
 ```
