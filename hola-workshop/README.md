@@ -1077,6 +1077,112 @@ We are grateful to:
 
 ---
 
+## Possible Future Research Extensions
+
+This project establishes a foundation for several directions of further research and development. Each extension builds on the current architecture while addressing specific limitations or exploring new capabilities:
+
+### 1. Morphological Analysis and Lematisation
+
+**Current state:** Words are counted in their surface form only. The Sinhala word `"කර ඇත"` (has done) is treated as two separate tokens rather than being reduced to the root verb `"කර"`.
+
+**Research direction:** Develop a rule-based lemmatiser for Sinhala that handles common agglutinative patterns — past tense markers (`-ලා`), passive voice (`-නු ලැබේ`), honorific forms (`-සිටියි`), and compound verbs (`කර ඇත`, `ගෙන යන්න`). For English, implement Porter or Lancaster stemmer from scratch using only stdlib.
+
+**Why it matters:** Surface-form counting inflates vocabulary size and underestimates lexical cohesion. Lematisation enables accurate TTR comparison across texts with different morphological complexity. A Sinhala lemmatiser would fill a gap in open-source Sri Lankan language tools.
+
+**Implementation approach:** Build a trie-based morphology engine in `morphology.py` with suffix-stripping rules ordered by specificity; validate against a manually annotated Sinhala corpus.
+
+### 2. Machine Learning-Based Language Detection
+
+**Current state:** Rule-based detection counts characters per Unicode range and applies a >50% threshold. This works well for paragraphs but misclassifies short texts (e.g., `"මම hello world"` → classified as Sinhala despite containing an English clause).
+
+**Research direction:** Train a lightweight character-level n-gram classifier (n=3–5) on a bilingual Sinhala–English corpus. The model would learn that certain trigram sequences (e.g., `"the"`, `"ing"`, `"tion"`) strongly indicate English, while others (e.g., `"කො"`, `"ලඟ"`, `"යන"`) indicate Sinhala.
+
+**Why it matters:** ML-based detection would handle code-switching at the word level more accurately than character-counting heuristics. It would also generalise to mixed-script detection beyond just Sinhala–English pairs.
+
+**Implementation approach:** Implement a naive Bayes classifier over character trigrams using only stdlib (`collections.Counter`, `math.log`). Train on ~500 sentences per language from publicly available sources (Sinhala Wikipedia, BBC Sinhala, Project Gutenberg English).
+
+### 3. Sentiment Analysis for Sinhala
+
+**Current state:** No sentiment classification capability exists.
+
+**Research direction:** Build a lexicon-based sentiment analyzer for Sinhala and English. For English, extend the existing stop-word lists with sentiment-bearing words (positive/negative polarity scores). For Sinhala, collaborate with linguists to create a curated list of sentiment words and intensifiers.
+
+**Why it matters:** Sentiment analysis is one of the most widely requested NLP features. Sinhala sentiment analysis is particularly underexplored — no open-source Sinhala sentiment lexicon exists. This project could pioneer that resource.
+
+**Implementation approach:** Create `sentiment.py` with polarity dictionaries mapping words to float scores (-1.0 to +1.0); aggregate sentence-level scores via weighted averaging. Validate against manually labelled review datasets.
+
+### 4. Cross-Lingual Comparison Studies
+
+**Current state:** The tool analyses Sinhala and English independently but does not compare them systematically.
+
+**Research direction:** Use this tool's metrics (TTR, hapax ratio, word length stats, bigram frequency) to conduct empirical comparisons between Sinhala and English texts on similar topics. For example, compare news articles, social media posts, or academic abstracts in both languages.
+
+**Why it matters:** Quantitative cross-lingual comparison reveals structural differences between Indo-Aryan and Germanic languages — e.g., whether Sinhala exhibits higher average word length due to agglutination, or whether English has higher TTR due to its larger lexical borrowing history.
+
+**Implementation approach:** Extend `analyse_as_dict()` to accept multiple texts and produce a comparison report; build a simple CLI interface for batch processing corpora.
+
+### 5. Expanded Multilingual Support
+
+**Current state:** Supports Sinhala (U+0D80–U+0DFF) and English (ASCII Latin).
+
+**Research direction:** Add support for Tamil (U+0B80–U+0BFF), Devanagari/Hindi (U+0900–U+097F), Arabic (U+0600–U+06FF), and other scripts relevant to South Asian and multilingual contexts. Each addition requires: new Unicode ranges in `language_detection.py`, language-specific stop-word lists in `core_metrics.py`, and grapheme-aware tokenisation rules in `unicode_processing.py`.
+
+**Why it matters:** Sri Lanka is multilingual — Sinhala, Tamil, and English coexist in education, government, and media. A tool that handles all three scripts would serve a broader user base and enable truly multilingual NLP research.
+
+**Implementation approach:** Follow the existing pattern: each new language adds ~3 lines to the Unicode range table, ~20 entries to the stop-word set, and optional grapheme rules. Prioritise Tamil first given its geographic proximity to Sinhala.
+
+### 6. Corpus Statistics and Bibliometric Analysis
+
+**Current state:** Single-text analysis only.
+
+**Research direction:** Enable corpus-level statistics — aggregate metrics across hundreds or thousands of documents. Compute genre-specific profiles (e.g., "Sinhala news articles have average word length X, TTR Y"), track lexical change over time, or identify authorship signatures through hapax legomena patterns.
+
+**Why it matters:** Bibliometric and corpus linguistics methods require scalable aggregation. A tool that can process entire document collections and produce summary statistics would support research in stylistics, translation studies, and language evolution.
+
+**Implementation approach:** Add `corpus_analyse.py` that walks directories, processes each file, and outputs aggregated CSV/JSON reports; include statistical summaries (mean, median, standard deviation across documents).
+
+### 7. Interactive Educational Tools
+
+**Current state:** The dashboard provides basic visualisations (word clouds, frequency charts) but no guided learning experience.
+
+**Research direction:** Build interactive lessons where students input text and receive immediate feedback on linguistic properties — e.g., "Your Sinhala text has 60% consonants and 40% vowels. Compare this to the typical ratio of 55%/45%." Include exercises on identifying sentence boundaries, extracting bigrams, and computing TTR manually.
+
+**Why it matters:** Computational linguistics education in Sri Lanka is limited. An interactive, browser-based tool that teaches NLP concepts through hands-on experimentation with Sinhala text would fill an important gap.
+
+**Implementation approach:** Extend `dashboard.html` with quiz modules, progress tracking, and Sinhala-language UI options; embed pedagogical explanations alongside visualisations.
+
+### 8. Automated Testing and CI Pipeline
+
+**Current state:** Tests are run manually via `python3 -m unittest discover`. No continuous integration.
+
+**Research direction:** Set up GitHub Actions to run the full test suite (149 tests + 336 cross-implementation assertions) on every push and pull request. Add coverage reporting to track which code paths are exercised. Integrate static analysis tools (flake8, mypy) for code quality enforcement.
+
+**Why it matters:** CI prevents regression when new contributors add features. Coverage tracking ensures that bug fixes and new features come with corresponding tests — a practice that strengthens long-term maintainability.
+
+**Implementation approach:** Create `.github/workflows/test.yml` with Python version matrix (3.10–3.13); use `coverage.py` for coverage reports; add `tox.ini` for multi-version testing.
+
+### 9. Grapheme Cluster Boundary Research
+
+**Current state:** `grapheme_split()` groups combining marks (Mn/Mc/Me categories) with preceding base characters. This handles most Sinhala cases but does not account for ZWJ (U+200D) mediated ligatures or complex conjunct formations.
+
+**Research direction:** Study Sinhala conjunct formation patterns systematically — which consonant combinations produce visible ligatures, which require virama, and how ZWJ affects rendering. Document these patterns formally and incorporate them into the tokeniser.
+
+**Why it matters:** Accurate grapheme clustering is foundational for all downstream NLP tasks. Incorrect boundaries propagate errors into frequency counts, bigram extraction, and language detection. Formalising Sinhala grapheme rules would benefit not just this tool but any Sinhala text processing system.
+
+**Implementation approach:** Build a test corpus of known Sinhala conjuncts; develop property-based tests that verify grapheme boundaries against expected cluster compositions; publish findings as a technical note.
+
+### 10. Human–AI Collaboration Methodology Research
+
+**Current state:** This project was developed through human–AI collaboration, but the methodology was not systematically studied.
+
+**Research direction:** Document the collaborative workflow as a case study — measure iteration cycles, error rates per role (human vs. AI), time saved compared to solo development, and satisfaction ratings. Compare this project's outcomes with other HOLA workshop projects to identify patterns in effective collaboration.
+
+**Why it matters:** As AI coding agents become more capable, understanding what makes human–AI collaboration effective is itself a research question. Systematic documentation of this project's process contributes to the emerging field of AI-assisted software engineering.
+
+**Implementation approach:** Analyse git commit metadata (timing, author, message type) to reconstruct the collaboration timeline; conduct retrospective interviews with the human researcher; write a conference paper suitable for venues like ICSE, FSE, or the HOLA workshop proceedings.
+
+---
+
 ## License
 
 MIT — feel free to use, modify, and share. See [LICENSE](LICENSE) for details.
