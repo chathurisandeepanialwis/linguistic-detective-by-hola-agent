@@ -493,7 +493,24 @@ We thank:
 - **The open-source community** whose libraries and documentation informed our approach — even though this project uses only the Python standard library, the broader ecosystem provided invaluable learning resources.
 - **Sri Lankan language technology researchers** whose prior work on Sinhala NLP (Unicode standards, script analysis, morphological studies) laid the groundwork for understanding the challenges addressed here.
 
-Special recognition to **Hola Coder v1.36.0** (model: `hola-code-fast`), the AI coding agent that implemented this project under human direction. This project serves as a case study in practical human–AI collaborative software development for natural language processing of under-resourced languages.
+### Hola Coder v1.36.0 — Software Development, Implementation, Debugging & Testing
+
+**Hola Coder v1.36.0** (model: `hola-code-fast`), an AI coding agent from [CloudGPU.io](https://cloudgpu.io), was responsible for all software engineering work on this project. Under human direction and within the constraints defined by the human researcher, Hola Coder delivered:
+
+| Contribution | Details |
+|---|---|
+| **Software development** | Designed and implemented the complete codebase across 8 Python modules (`nlp_analysis.py`, `sample_data.py`, `unicode_processing.py`, `language_detection.py`, `core_metrics.py`, `advanced_metrics.py`, `export.py`, `dashboard.py`) and the interactive web dashboard, all using only the Python standard library |
+| **Implementation** | Wrote every function, class, and data structure — from Unicode grapheme-cluster tokenisation and Sinhala character detection to word frequency analysis, bigram extraction, TTR computation, stop-word filtering, Roman transliteration, and HTTP-based dashboard serving |
+| **Debugging** | Identified and resolved broken imports, incorrect assertions, logic errors in language classification, and edge-case failures during iterative review cycles; each bug found and fixed improved overall reliability |
+| **Testing** | Created a comprehensive unit test suite of 38 tests spanning English, Sinhala, mixed-language, empty-input, whitespace-only, long-text, and special-character scenarios; maintained test-driven refinement where failed tests directly drove targeted code corrections |
+| **Repository management** | Set up `.gitignore`, configured clean commit history, managed remote URLs, and created GitHub templates (`.github/`) for issues, pull requests, and contributing guidelines |
+| **Documentation** | Authored the comprehensive README with feature tables, usage examples, test results, limitations analysis, and project structure documentation |
+
+Hola Coder operated entirely under human oversight — implementing features specified by the human researcher, correcting output based on human feedback, and never deviating from the architectural constraints (stdlib-only, beginner-friendly, zero dependencies) set at the outset. This project demonstrates that modern AI coding agents can produce production-quality software when guided by clear requirements and sustained human judgment.
+
+---
+
+## Acknowledgements
 
 ---
 
