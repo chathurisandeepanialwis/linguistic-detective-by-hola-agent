@@ -512,6 +512,16 @@ Hola Coder operated entirely under human oversight — implementing features spe
 
 ## Acknowledgements
 
+This project was developed at the **ICAC 2026 CloudGPU Workshop**, held in 2026 as part of the [CloudGPU.io](https://cloudgpu.io) research initiative. The workshop brought together researchers, developers, and educators to explore practical applications of human–AI collaborative agents in natural language processing and other domains.
+
+We are grateful to:
+
+- **The ICAC 2026 Workshop organisers and mentors** for creating an environment that enabled effective collaboration between humans and AI agents, and for providing the guidance and resources that made this project possible.
+- **The HOLA (Human–AI Collaborative Agents) research programme** at CloudGPU.io, whose framework and tools directly supported the collaborative workflow used throughout this project.
+- **Fellow workshop participants** whose discussions, feedback, and shared experiences shaped the direction and scope of this work.
+- **The open-source community** whose documentation, libraries, and best practices informed our approach — even though this project uses only the Python standard library, the broader ecosystem provided invaluable learning resources.
+- **Sri Lankan language technology researchers** whose prior work on Sinhala NLP — including Unicode standards, script analysis, and morphological studies — laid the foundation for understanding the challenges addressed here.
+
 ---
 
 ## License
