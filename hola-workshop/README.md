@@ -1,5 +1,6 @@
 # Linguistic Detective
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-38bdf8?style=for-the-badge&logo=github)](https://chathurisandeepanialwis.github.io/linguistic-detective-by-hola-agent/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python)](https://www.python.org/)
 [![NLP](https://img.shields.io/badge/NLP-Python-orange?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTEyIDJMMiA3bDEwIDUgMTAtNS0xMC01eiIgc3Ryb2tlPSIjZmYwMDAwIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMiAxN2wxMCA1IDEwLTVWMTBMMTIgMTUgMiAxMHoiIHN0cm9rZT0iIzMzMyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+PC9zdmc+?style=for-the-badge)](nlp_analysis.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
@@ -154,7 +155,13 @@ Available samples:
 
 ## Public Live Demonstration
 
-The dashboard can be shared publicly for live demonstrations — ideal for workshops, presentations, or remote collaboration.
+The interactive dashboard is deployed on **GitHub Pages** and available live at:
+
+👉 **[https://chathurisandeepanialwis.github.io/linguistic-detective-by-hola-agent/](https://chathurisandeepanialwis.github.io/linguistic-detective-by-hola-agent/)**
+
+You can open this link in any browser — no installation, no server setup required. The entire NLP engine runs client-side in JavaScript.
+
+For local development or custom deployments, use one of the options below.
 
 ### Option 1: Local Network (same Wi-Fi)
 
