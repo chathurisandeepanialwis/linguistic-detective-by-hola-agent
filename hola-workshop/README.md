@@ -195,22 +195,67 @@ Available samples:
 
 ## Screenshots
 
-The following screenshots show the dashboard in action across different analysis scenarios. All were captured using the built-in web server (`python3 dashboard.py`).
+The following screenshots showcase the dashboard across different analysis scenarios. All were captured using the built-in web server (`python3 dashboard.py`).
 
-<div align="center">
+---
 
-| Feature | Preview | Description |
-|---|---|---|
-| **Dashboard Home** | ![Dashboard Home](screenshots/dashboard-home.png) | The landing page showing the text input area, sample language buttons (English, Sinhala, Mixed), and the initial loading state before any analysis is performed. |
-| **Analysis Results** | ![Analysis Results](screenshots/analysis-results.png) | Full results view after analysing text — six stat cards (words, sentences, unique words, TTR, hapax ratio, avg length), top-words bar chart, word-length distribution, bigram chart, and vocabulary metrics table. |
-| **English Analysis** | ![English Analysis](screenshots/english-analysis.png) | English-language analysis output showing top words frequency, length distribution histogram, bigram pairs, and per-script breakdown with Latin characters highlighted. |
-| **Mixed Language** | ![Mixed Language](screenshots/mixed-language.png) | Mixed-language detection alert displayed when both Sinhala and English text are present — segments are colour-coded and labelled by detected language code (`SI` / `EN`). |
-| **Sinhala Analysis** | ![Sinhala Analysis](screenshots/sinhala-analysis.png) | Sinhala text analysis with per-script word frequency table showing Sinhala Unicode characters preserved correctly, along with vowel/consonant/digit character statistics. |
-| **Bigrams Chart** | ![Bigrams Chart](screenshots/bigrams-chart.png) | Horizontal bar chart of the most frequent adjacent word pairs (bigrams), useful for identifying common collocations and fixed expressions in the analysed text. |
+### Dashboard Home
 
-</div>
+The landing page showing the text input area, sample language buttons (English, Sinhala, Mixed), and the initial loading state before any analysis is performed.
 
-To capture your own screenshots, open the dashboard at `http://localhost:8080`, paste text, click Analyse, and use your OS's screenshot tool to save the result as a PNG file in this directory.
+![Dashboard Home](screenshots/dashboard-home.png)
+
+*Figure 1: Dashboard home screen with input textarea and sample data buttons.*
+
+---
+
+### Full Analysis Results
+
+Complete results view after analysing a multi-sentence paragraph — six stat cards (Words, Sentences, Unique Words, TTR, Hapax Ratio, Avg Length), Top Words bar chart, Word Length Distribution histogram, Bigrams chart, and Vocabulary Metrics table.
+
+![Analysis Results](screenshots/analysis-results.png)
+
+*Figure 2: Full analysis output with all metrics, charts, and frequency tables displayed simultaneously.*
+
+---
+
+### English Text Analysis
+
+English-language analysis showing top words frequency, length distribution histogram, bigram pairs, and per-script breakdown with Latin characters highlighted in the vocabulary metrics table.
+
+![English Analysis](screenshots/english-analysis.png)
+
+*Figure 3: English text analysis — word frequency, length distribution, and script-level breakdown.*
+
+---
+
+### Mixed-Language Detection
+
+Mixed-language detection alert displayed when both Sinhala and English text are present. Segments are colour-coded and labelled by detected language code (`SI` for Sinhala / `EN` for English).
+
+![Mixed Language](screenshots/mixed-language.png)
+
+*Figure 4: Mixed-language alert with colour-coded segments and per-segment language classification.*
+
+---
+
+### Sinhala Text Analysis
+
+Sinhala text analysis with per-script word frequency table showing Sinhala Unicode characters preserved correctly, alongside vowel/consonant/digit character statistics and grapheme-cluster-aware tokenisation.
+
+![Sinhala Analysis](screenshots/sinhala-analysis.png)
+
+*Figure 5: Sinhala analysis — Unicode characters preserved, character class breakdown, and per-script frequency.*
+
+---
+
+### Bigrams Chart
+
+Horizontal bar chart of the most frequent adjacent word pairs (bigrams), useful for identifying common collocations and fixed expressions in the analysed text.
+
+![Bigrams Chart](screenshots/bigrams-chart.png)
+
+*Figure 6: Bigrams horizontal bar chart showing top adjacent word pair frequencies.*
 
 ---
 
