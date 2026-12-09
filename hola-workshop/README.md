@@ -1,7 +1,7 @@
 # Linguistic Detective
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-38_passed-green?style=for-the-badge)](test_nlp_analysis.py)
+[![NLP](https://img.shields.io/badge/NLP-Python-orange?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTEyIDJMMiA3bDEwIDUgMTAtNS0xMC01eiIgc3Ryb2tlPSIjZmYwMDAwIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMiAxN2wxMCA1IDEwLTVWMTBMMTIgMTUgMiAxMHoiIHN0cm9rZT0iIzMzMyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+PC9zdmc+?style=for-the-badge)](nlp_analysis.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 [![Sinhala](https://img.shields.io/badge/Sinhala-සිංහල-orange?style=for-the-badge)](nlp_analysis.py)
 [![English](https://img.shields.io/badge/English-EN-blue?style=for-the-badge)](nlp_analysis.py)
