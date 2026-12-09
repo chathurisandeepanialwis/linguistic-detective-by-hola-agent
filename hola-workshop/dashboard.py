@@ -798,16 +798,30 @@ class ThreadedHTTPServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
 
 def main():
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
+    host = sys.argv[2] if len(sys.argv) > 2 else "0.0.0.0"
 
     # Set the directory for SimpleHTTPRequestHandler
     DashboardHandler.directory = os.getcwd()
 
-    with ThreadedHTTPServer(("", port), DashboardHandler) as httpd:
+    with ThreadedHTTPServer((host, port), DashboardHandler) as httpd:
         url = f"http://localhost:{port}"
         print(f"{'='*50}")
         print(f"  Sinhala & English NLP Dashboard")
         print(f"  Open: {url}")
-        print(f"{'='*50}")
+        if host == "0.0.0.0":
+            import socket
+            try:
+                s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+                s.connect(("8.8.8.8", 80))
+                local_ip = s.getsockname()[0]
+                s.close()
+                lan_url = f"http://{local_ip}:{port}"
+                print(f"  LAN:   {lan_url}")
+                print(f"\n  To share publicly, use a tunnel:")
+                print(f"    ngrok http {port}")
+                print(f"    or:  cloudflared tunnel --url http://localhost:{port}")
+            except Exception:
+                pass
         print(f"\n  Press Ctrl+C to stop\n")
         try:
             webbrowser.open(url)

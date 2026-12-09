@@ -21,6 +21,12 @@ python3 nlp_analysis.py
 # Start the web dashboard (opens browser at localhost:8080)
 python3 dashboard.py
 
+# Share on your local network (any device on same Wi-Fi can access)
+python3 dashboard.py 8080 0.0.0.0
+
+# Expose publicly with ngrok (free tunnel — shareable link for demos)
+ngrok http 8080
+
 # Run unit tests
 python3 -m unittest test_nlp_analysis -v
 ```
@@ -145,6 +151,54 @@ Available samples:
 | `mixed_paragraph` | Mixed | Bilingual paragraph |
 
 ---
+
+## Public Live Demonstration
+
+The dashboard can be shared publicly for live demonstrations — ideal for workshops, presentations, or remote collaboration.
+
+### Option 1: Local Network (same Wi-Fi)
+
+Anyone on the same network can access the dashboard without any setup:
+
+```bash
+python3 dashboard.py 8080 0.0.0.0
+```
+
+The console will print your LAN URL (e.g., `http://192.168.1.42:8080`). Share this address with anyone on your local network. No internet connection or tunnel required.
+
+### Option 2: Public Tunnel via ngrok (free)
+
+ngrok creates a secure public URL that forwards to your local server — perfect for sharing with anyone on the internet:
+
+```bash
+# Install ngrok: https://ngrok.com/download
+ngrok http 8080
+```
+
+ngrok will output a public URL like `https://abc12345.ngrok-free.app`. Share this link — anyone can open it in their browser and use the dashboard in real time. The free tier is sufficient for demos and presentations.
+
+### Option 3: Cloudflare Tunnel (free, no signup)
+
+cloudflared requires no account and provides a persistent public URL:
+
+```bash
+# Install cloudflared: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/
+cloudflared tunnel --url http://localhost:8080
+```
+
+This creates a temporary public endpoint that works even behind firewalls or NAT routers where ngrok might not.
+
+### Demo Script
+
+For a structured presentation, follow this sequence:
+
+1. **Start** — Open the dashboard and show the clean landing page
+2. **English demo** — Click "🇬🇧 English" → pick a sample → click Analyse → explain stat cards and charts
+3. **Sinhala demo** — Click "🇱🇰 Sinhala" → pick a sample → Analyse → highlight Unicode preservation and Sinhala character stats
+4. **Mixed demo** — Click "🌐 Mixed" → pick a sample → Analyse → show the mixed-language alert banner with colour-coded segments
+5. **Custom input** — Paste original text of your choice → Analyse → discuss results with the audience
+6. **Bigrams** — Scroll to the bigrams chart → explain collocations and fixed expressions
+7. **Wrap up** — Mention the project was built through human–AI collaboration using only Python's standard library
 
 ## Features
 
