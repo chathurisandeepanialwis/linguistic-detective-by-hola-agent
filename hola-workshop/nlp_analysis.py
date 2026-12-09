@@ -72,34 +72,57 @@ def count_sentences(text: str) -> int:
     return max(len(matches), 1) if text.strip() else 0
 
 
-def word_frequency(text: str) -> dict[str, int]:
+def word_frequency(text: str, include_stop_words: bool = True) -> dict[str, int]:
     """Return a dictionary mapping each word to its occurrence count.
 
     The result is sorted by frequency (descending), then alphabetically.
     Words are lowercased for English; Sinhala characters are kept as-is.
+    Stop words are included by default (set *include_stop_words* to False
+    to exclude them).
     """
     if not text or not text.strip():
         return {}
 
     if _contains_sinhala(text):
         tokens = text.split()
-        # Clean each token: remove punctuation but keep Sinhala chars
         cleaned = []
         for token in tokens:
             sinhala_chars = [c for c in token if _is_sinhala_char(c)]
             if sinhala_chars:
                 cleaned.append("".join(sinhala_chars))
-        return dict(sorted(Counter(cleaned).items(), key=lambda x: (-x[1], x[0])))
+    else:
+        words = re.findall(r"[a-zA-Z0-9']+|[^ \t\n\r\f\v]+", text)
+        cleaned = [w.lower().strip(".,!?;:\"'()-") for w in words if w.strip(".,!?;:\"'()-")]
 
-    # English: extract words (alphanumeric sequences), lowercase them
-    words = re.findall(r"[a-zA-Z0-9']+|[^ \t\n\r\f\v]+", text)
-    cleaned = [w.lower().strip(".,!?;:\"'()-") for w in words if w.strip(".,!?;:\"'()-")]
+    if not include_stop_words:
+        si_stops = {"හැම", "එක", "විට", "සහ", "නම්", "ද", "පණ", "ග", "ත්", "වා",
+                     "යි", "හ", "ක", "ල", "න", "ර", "ස", "ත", "දේ", "අය", "ව",
+                     "එ", "ඔ", "ම", "නේ", "ප", "බ", "ගේ", "ට", "තුළ"}
+        en_stops = {"a", "an", "the", "and", "or", "but", "in", "on", "at", "to", "for",
+                     "of", "with", "by", "from", "is", "are", "was", "were", "be", "been",
+                     "being", "have", "has", "had", "do", "does", "did", "will", "would",
+                     "shall", "should", "can", "could", "may", "might", "must", "not",
+                     "no", "yes", "it", "its", "this", "that", "these", "those", "i",
+                     "me", "my", "we", "our", "you", "your", "he", "him", "his", "she",
+                     "her", "they", "them", "their", "what", "which", "who", "whom",
+                     "how", "when", "where", "why", "if", "then", "than", "so", "as",
+                     "about", "up", "out", "into", "over", "after", "before", "between",
+                     "under", "again", "further", "once", "here", "there", "all", "each",
+                     "every", "both", "few", "more", "most", "other", "some", "such",
+                     "only", "own", "same", "too", "very", "just", "because", "also"}
+        lang = "sinhala" if _contains_sinhala(text) else "english"
+        stops = si_stops if lang == "sinhala" else en_stops
+        cleaned = [t for t in cleaned if t not in stops]
+
     return dict(sorted(Counter(cleaned).items(), key=lambda x: (-x[1], x[0])))
 
 
-def unique_word_count(text: str) -> int:
-    """Return the number of distinct words in *text*."""
-    freq = word_frequency(text)
+def unique_word_count(text: str, include_stop_words: bool = True) -> int:
+    """Return the number of distinct words in *text*.
+
+    Stop words are included by default.
+    """
+    freq = word_frequency(text, include_stop_words=include_stop_words)
     return len(freq)
 
 
@@ -163,6 +186,8 @@ from advanced_metrics import (
     sinhala_char_stats,
     analyse_as_dict,
 )
+
+from core_metrics import top_words
 
 from export import _make_serializable, export_json, export_csv
 

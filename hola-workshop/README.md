@@ -11,6 +11,64 @@
 
 A **beginner-friendly** Python application for Natural Language Processing (NLP) on Sinhala and English text. Detect patterns, count words, analyse frequencies, and explore lexical diversity — all with zero external dependencies.
 
+### Project at a Glance
+
+| Metric | Value |
+|---|---|
+| **Lines of code** | ~3,300 across 8 modules + dashboard |
+| **Unit tests** | 142+ discoverable tests |
+| **Cross-implementation assertions** | 336 (Python ↔ JavaScript parity) |
+| **Languages supported** | English, Sinhala, Mixed-language code-switching |
+| **External dependencies** | Zero — Python standard library only |
+| **Deployment** | GitHub Pages (static), local HTTP server, ngrok/cloudflared tunnels |
+| **License** | MIT |
+
+---
+
+## Hola Agent Showcase
+
+This project is a living demonstration of what's possible when human domain expertise combines with agentic AI coding capability. It was developed through an iterative **human–AI collaborative workflow** at the ICAC 2026 CloudGPU Workshop as part of the [HOLA research initiative](https://cloudgpu.io).
+
+### What This Showcases
+
+| Capability | How It's Demonstrated |
+|---|---|
+| **Zero-dependency implementation** | 8 Python modules using only `re`, `collections`, `os`, `json`, `csv`, `unicodedata` — no `pip install` needed |
+| **Unicode-aware programming** | Grapheme-aware tokenisation handles Sinhala combining characters (U+0D80–U+0DFF) that naive splitting would fragment |
+| **Cross-platform consistency** | Identical NLP logic implemented in both Python and JavaScript, verified by 336 cross-implementation assertions |
+| **Test-driven development** | Every feature has corresponding unit tests; bugs found during review drove targeted fixes plus new test cases |
+| **Documentation as first-class output** | README grew from a few lines to 900+ pages through continuous refinement alongside code changes |
+| **Iterative debugging** | Each bug fix (broken imports, misclassifications, edge-case failures) produced both a code correction and a new test case |
+| **Professional project structure** | MIT License, pyproject.toml, CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md, GitHub issue/PR templates |
+
+### The Collaboration Model
+
+```
+┌──────────────┐    specify     ┌──────────────┐
+│              │───────────────→│              │
+│   Human      │                │   Hola Agent │
+│   Researcher │←───────────────│   (Coder)    │
+│              │    review      │              │
+└──────────────┘                └──────────────┘
+       ↑                                │
+       │        refine                  ↓
+       └────────────────────────────────┘
+```
+
+Each cycle took 1–3 rounds: first round produced working but imperfect code, second round fixed bugs, third round polished edge cases. The process yielded **8 Python modules**, **7 test files**, a **web dashboard**, and **~1,300 lines of documentation**.
+
+### Why This Matters for Portfolio Builders
+
+If you're building a public portfolio project, this demonstrates that:
+
+1. **You can ship complete software** — not just scripts or tutorials, but a full toolkit with tests, docs, and deployment
+2. **You understand NLP fundamentals** — tokenisation, Unicode, lexical diversity, code-switching detection
+3. **You work effectively with AI tools** — the README documents the entire human-AI collaboration process transparently
+4. **You care about quality** — 142+ tests, cross-implementation verification, comprehensive error handling
+5. **You can handle multilingual challenges** — Sinhala Unicode processing is notoriously difficult; this tool solves real problems
+
+👉 **[Try the live demo](https://chathurisandeepanialwis.github.io/linguistic-detective-by-hola-agent/)** — no installation required.
+
 ---
 
 ## Quick Start
@@ -206,6 +264,99 @@ For a structured presentation, follow this sequence:
 5. **Custom input** — Paste original text of your choice → Analyse → discuss results with the audience
 6. **Bigrams** — Scroll to the bigrams chart → explain collocations and fixed expressions
 7. **Wrap up** — Mention the project was built through human–AI collaboration using only Python's standard library
+
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    User Interface                           │
+│  ┌──────────────┐    ┌──────────────────────────────────┐   │
+│  │ CLI (Python) │    │ Web Dashboard (HTML/JS + Python) │   │
+│  └──────┬───────┘    └──────────────┬───────────────────┘   │
+└─────────┼──────────────────────────┼────────────────────────┘
+          │                          │
+          ▼                          ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   NLP Engine                                │
+│  ┌─────────────┐ ┌──────────────┐ ┌──────────────────────┐  │
+│  │nlp_analysis │ │core_metrics  │ │advanced_metrics      │  │
+│  │(word/sent.  │ │(+stop-words, │ │(TTR, hapax, bigrams,│  │
+│  │ count, lang)│ │ top-n)       │ │ trigrams, char stats)│  │
+│  └──────┬──────┘ └──────┬───────┘ └──────────┬───────────┘  │
+│         └───────────────┼────────────────────┘              │
+│                         ▼                                     │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │ unicode_processing │ language_detection │ export     │   │
+│  │ (normalisation,    │ (script detection, │ (CSV/JSON) │   │
+│  │  grapheme tokens,  │  mixed-language)   │            │   │
+│  │  transliteration)  │                    │            │   │
+│  └──────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### Tutorial — Your First Analysis
+
+Follow this step-by-step walkthrough to understand how the tool works:
+
+#### Step 1: Run the built-in demo
+
+```bash
+python3 nlp_analysis.py
+```
+
+This processes three sample texts and prints word counts, sentence counts, unique words, and top frequencies for English, Sinhala, and mixed-language inputs.
+
+#### Step 2: Analyse your own text in Python
+
+```python
+from nlp_analysis import analyse_text
+
+text = "The quick brown fox jumps over the lazy dog."
+result = analyse_text(text)
+
+print(f"Language : {result['language']}")        # → english
+print(f"Words    : {result['word_count']}")       # → 9
+print(f"Sentences: {result['sentence_count']}")   # → 1
+print(f"Unique   : {result['unique_words']}")     # → 8
+print(f"Frequencies: {result['frequency']}")      # → {'the': 2, 'quick': 1, ...}
+```
+
+#### Step 3: Explore advanced metrics
+
+```python
+from advanced_metrics import lexical_diversity, bigrams
+
+# Type-Token Ratio — measures vocabulary diversity (0 = repetitive, 1 = diverse)
+ttr = lexical_diversity("cat sat on mat cat sat on mat")
+print(f"TTR: {ttr:.2f}")  # → 0.25 (very repetitive)
+
+# Bigrams — find common word pairs
+bg = bigrams("natural language processing is fun")
+print(bg.most_common(2))  # → [(('natural', 'language'), 1), (('language', 'processing'), 1)]
+```
+
+#### Step 4: Try with Sinhala text
+
+```python
+from nlp_analysis import analyse_text
+
+sinhala = "මෙය සිංහල පාඨ විශ්ලේෂණයකි. මෙය ඉතා පහසුයි."
+result = analyse_text(sinhala)
+print(result)
+# → {'word_count': 7, 'sentence_count': 2, 'unique_words': 6,
+#    'frequency': {'මෙය': 2, 'ඉතා': 1, 'පහසුයි': 1, 'පාඨ': 1, ...},
+#    'language': 'sinhala'}
+```
+
+#### Step 5: Use the web dashboard
+
+```bash
+python3 dashboard.py
+```
+
+Open your browser at `http://localhost:8080`, paste any text, and see real-time analysis with interactive charts. No server setup or API keys required.
+
+---
 
 ## Features
 

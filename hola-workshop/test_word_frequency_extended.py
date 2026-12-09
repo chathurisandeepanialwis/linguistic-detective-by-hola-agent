@@ -24,7 +24,7 @@ from nlp_analysis import (
 
 class TestStopWordFiltering(unittest.TestCase):
     def test_english_stop_words_filtered(self):
-        freq = word_frequency("the cat and the dog")
+        freq = word_frequency("the cat and the dog", include_stop_words=False)
         # "the" and "and" should be filtered out
         self.assertNotIn("the", freq)
         self.assertNotIn("and", freq)
@@ -33,7 +33,7 @@ class TestStopWordFiltering(unittest.TestCase):
 
     def test_sinhala_stop_words_filtered(self):
         # Some common Sinhala stop words
-        freq = word_frequency("එක හැම සහ ව")
+        freq = word_frequency("එක හැම සහ ව", include_stop_words=False)
         self.assertNotIn("එක", freq)
         self.assertNotIn("හැම", freq)
         self.assertNotIn("සහ", freq)
