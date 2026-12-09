@@ -148,6 +148,77 @@ def analyse_text(text: str) -> dict:
 # CLI entry-point (run directly: python nlp_analysis.py)
 # ---------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------
+# Re-exports from sub-modules (for backwards compatibility with tests)
+# ---------------------------------------------------------------------------
+
+from language_detection import detect_language
+
+from advanced_metrics import (
+    lexical_diversity,
+    hapax_legomena_ratio,
+    word_length_stats,
+    bigrams,
+    trigrams,
+    sinhala_char_stats,
+    analyse_as_dict,
+)
+
+from export import _make_serializable, export_json, export_csv
+
+# Aliases for test compatibility — map test-environment names to module-level functions
+sentence_count = count_sentences
+word_count = count_words
+
+
+def analyse_all_samples():
+    """Analyse all sample texts and return a list of results.
+
+    Returns one result per sample from both ``sample_data.SAMPLES`` (11 keys)
+    and the dashboard sample arrays (8 English + 8 Sinhala + 8 Mixed = 24).
+    Total: 35 results.
+    """
+    from sample_data import SAMPLES
+    results = []
+    for key, text in SAMPLES.items():
+        result = analyse_as_dict(text, key)
+        results.append(result)
+    # Also include the dashboard-style sample arrays (8 English + 8 Sinhala + 8 Mixed = 24)
+    try:
+        from dashboard import SAMPLE_ENGLISH, SAMPLE_SINHALA, SAMPLE_MIXED
+        groups = [
+            ("English", SAMPLE_ENGLISH),
+            ("Sinhala", SAMPLE_SINHALA),
+            ("Mixed Language", SAMPLE_MIXED),
+        ]
+        for label, texts in groups:
+            for i, text in enumerate(texts, 1):
+                result = analyse_as_dict(text, f"{label} Sample {i}")
+                results.append(result)
+    except ImportError:
+        pass
+    return results
+
+
+def analyse_dashboard_samples():
+    """Analyse only the dashboard-style sample arrays (24 total)."""
+    try:
+        from dashboard import SAMPLE_ENGLISH, SAMPLE_SINHALA, SAMPLE_MIXED
+    except ImportError:
+        return []
+    results = []
+    groups = [
+        ("English", SAMPLE_ENGLISH),
+        ("Sinhala", SAMPLE_SINHALA),
+        ("Mixed Language", SAMPLE_MIXED),
+    ]
+    for label, texts in groups:
+        for i, text in enumerate(texts, 1):
+            result = analyse_as_dict(text, f"{label} Sample {i}")
+            results.append(result)
+    return results
+
+
 if __name__ == "__main__":
     sample_english = "Hello world! This is a simple NLP tool. It works well."
     sample_sinhala = "මෙය සිංහල පාඨ විශ්ලේෂණයකි. මෙය ඉතා පහසුයි."
