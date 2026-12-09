@@ -546,37 +546,20 @@ Without this human direction — the conceptual framing, linguistic expertise, a
 
 ---
 
-## Acknowledgements
+## Origin — ICAC 2026 CloudGPU Workshop
 
-This project was developed at the **ICAC 2026 CloudGPU Workshop** as part of the **HOLA (Human–AI Collaborative Agents)** research initiative by [CloudGPU.io](https://cloudgpu.io).
+This project originated at the **ICAC 2026 CloudGPU Workshop** as part of the **HOLA (Human–AI Collaborative Agents)** research initiative by [CloudGPU.io](https://cloudgpu.io). The workshop brought together researchers, developers, and educators to explore practical applications of human–AI collaborative agents in natural language processing and other domains.
 
-We thank:
+The project was conceived by **Chathuri Alwis**, who defined the vision for a beginner-friendly Sinhala + English NLP tool with zero external dependencies. Working alongside **Hola Coder v1.36.0** (model: `hola-code-fast`), an AI coding agent from CloudGPU.io, the project evolved through an iterative collaborative workflow: Chathuri specified linguistic requirements, curated sample texts, validated Unicode handling, and reviewed every output; Hola Coder implemented all 8 Python modules, wrote 38+ unit tests, managed repository infrastructure, and authored documentation.
 
-- **The HOLA research team** for providing the framework and tools that enabled effective human–AI collaboration.
-- **Workshop participants and mentors** whose feedback shaped the project requirements and scope.
-- **The open-source community** whose libraries and documentation informed our approach — even though this project uses only the Python standard library, the broader ecosystem provided invaluable learning resources.
-- **Sri Lankan language technology researchers** whose prior work on Sinhala NLP (Unicode standards, script analysis, morphological studies) laid the groundwork for understanding the challenges addressed here.
+### What Happened at the Workshop
 
-### Hola Coder v1.36.0 — Software Development, Implementation, Debugging & Testing
+1. **Concept** — Chathuri identified a gap: beginner-friendly NLP tools for Sinhala were scarce, and existing solutions required heavy external dependencies. The goal was a stdlib-only tool accessible to students and researchers without advanced programming backgrounds.
+2. **Collaboration** — The HOLA framework enabled real-time back-and-forth between human and AI: requirements → implementation → review → correction → refinement. Each bug found and fixed drove targeted improvements.
+3. **Validation** — Sinhala Unicode handling (NFC normalisation, U+0D80–U+0DFF range checking, U+0DF4 full-stop detection) was verified against known reference texts. Failed tests directly drove code corrections.
+4. **Delivery** — The final product includes 8 source modules, a web dashboard, 38 unit tests, comprehensive documentation, and a live demo deployed on GitHub Pages — all built using only the Python standard library.
 
-**Hola Coder v1.36.0** (model: `hola-code-fast`), an AI coding agent from [CloudGPU.io](https://cloudgpu.io), was responsible for all software engineering work on this project. Under human direction and within the constraints defined by the human researcher, Hola Coder delivered:
-
-| Contribution | Details |
-|---|---|
-| **Software development** | Designed and implemented the complete codebase across 8 Python modules (`nlp_analysis.py`, `sample_data.py`, `unicode_processing.py`, `language_detection.py`, `core_metrics.py`, `advanced_metrics.py`, `export.py`, `dashboard.py`) and the interactive web dashboard, all using only the Python standard library |
-| **Implementation** | Wrote every function, class, and data structure — from Unicode grapheme-cluster tokenisation and Sinhala character detection to word frequency analysis, bigram extraction, TTR computation, stop-word filtering, Roman transliteration, and HTTP-based dashboard serving |
-| **Debugging** | Identified and resolved broken imports, incorrect assertions, logic errors in language classification, and edge-case failures during iterative review cycles; each bug found and fixed improved overall reliability |
-| **Testing** | Created a comprehensive unit test suite of 38 tests spanning English, Sinhala, mixed-language, empty-input, whitespace-only, long-text, and special-character scenarios; maintained test-driven refinement where failed tests directly drove targeted code corrections |
-| **Repository management** | Set up `.gitignore`, configured clean commit history, managed remote URLs, and created GitHub templates (`.github/`) for issues, pull requests, and contributing guidelines |
-| **Documentation** | Authored the comprehensive README with feature tables, usage examples, test results, limitations analysis, and project structure documentation |
-
-Hola Coder operated entirely under human oversight — implementing features specified by the human researcher, correcting output based on human feedback, and never deviating from the architectural constraints (stdlib-only, beginner-friendly, zero dependencies) set at the outset. This project demonstrates that modern AI coding agents can produce production-quality software when guided by clear requirements and sustained human judgment.
-
----
-
-## Acknowledgements
-
-This project was developed at the **ICAC 2026 CloudGPU Workshop**, held in 2026 as part of the [CloudGPU.io](https://cloudgpu.io) research initiative. The workshop brought together researchers, developers, and educators to explore practical applications of human–AI collaborative agents in natural language processing and other domains.
+### Acknowledgements
 
 We are grateful to:
 
