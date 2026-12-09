@@ -262,6 +262,12 @@ No external LLM APIs were called during development. The AI agent operated entir
 
 ---
 
+## Acknowledgements
+
+This project was developed at the **ICAC 2026 CloudGPU Workshop** as part of the HOLA (Human–AI Collaborative Agents) research initiative. The workshop provided the environment, tooling, and guidance that made this Human–AI collaboration possible.
+
+---
+
 ## Publishing
 
 To push to GitHub:
